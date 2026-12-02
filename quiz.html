@@ -185,7 +185,7 @@ td.n { text-align: right; white-space: nowrap; }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   // Options that refer to other options (or Assertion-Reason codes) keep their printed order.
-  var FIXED = /\b(above|these)\b|\((?:[a-d]|i{1,3}|iv)\)|^\s*(?:i{1,3}|iv|[PQRS])\b(?:\s*(?:,|and)\s*(?:i{1,3}|iv|[PQRS])\b)+|^\s*[1-4]\s*(?:,|and)/i;
+  var FIXED = /\b(above|these)\b|(?:^|[^A-Za-z])\((?:[a-d]|i{1,3}|iv)\)|^\s*(?:i{1,3}|iv|[PQRS])\b(?:\s*(?:,|and)\s*(?:i{1,3}|iv|[PQRS])\b)+|^\s*[1-4]\s*(?:,|and)/i;
   function canShuffle(it) {
     if (/^Assertion/.test(it.q)) return false;
     return !it.o.some(function (o) { return FIXED.test(o); });
