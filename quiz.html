@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICSE Class 10 Quiz</title>
+<style>
+:root { --ink:#1a1a1a; --navy:#2c3e50; --brown:#8a5a2b; --muted:#4b5a6b; --line:#d8d4c8; --soft:#f6f4ef;
+        --ok:#2f7d32; --okbg:#eaf5ea; --bad:#b3261e; --badbg:#fdecea; --pick:#e8eef6; }
+* { box-sizing: border-box; }
+html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+body { font-family: Aptos, 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+       max-width: 760px; margin: 28px auto; padding: 0 20px 60px; color: var(--ink); line-height: 1.55; background: #fff; }
+a { color: var(--navy); }
+.top-nav { font-size: .85rem; margin-bottom: 18px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.top-nav a { text-decoration: none; }
+.top-nav a:hover { text-decoration: underline; }
+h1 { font-size: 1.75rem; text-align: center; margin: 0 0 4px; }
+h2 { font-size: 1.2rem; color: var(--navy); margin: 22px 0 10px; }
+.sub { text-align: center; color: var(--muted); margin: 0 0 22px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; background: #fff; }
+.btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 20px; cursor: pointer; border: 1.5px solid var(--navy);
+       background: var(--navy); color: #fff; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.ghost { background: #fff; color: var(--navy); }
+.btn.big { font-size: 1.15rem; padding: 14px 34px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.center { text-align: center; }
+.spread { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; padding: 8px 16px; border-radius: 20px; border: 1.5px solid var(--brown); background: #fff; color: var(--brown); cursor: pointer; }
+.chip.on { background: var(--brown); color: #fff; }
+.subject { display: block; width: 100%; text-align: left; font: inherit; padding: 14px 16px; margin: 0 0 10px; border-radius: 10px;
+           border: 1.5px solid var(--line); background: #fff; cursor: pointer; }
+.subject:hover { border-color: var(--navy); }
+.subject b { font-size: 1.1rem; color: var(--navy); }
+.subject span { float: right; color: var(--muted); font-size: .9rem; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--navy); font-weight: 600; }
+.chlist label { display: block; padding: 4px 0; font-size: .95rem; }
+input[type=number] { font: inherit; width: 90px; padding: 7px 8px; border: 1.5px solid var(--line); border-radius: 8px; }
+.hint { color: var(--muted); font-size: .85rem; }
+.bar { height: 10px; background: #e7e3d8; border-radius: 6px; overflow: hidden; margin: 8px 0 18px; }
+.bar > div { height: 100%; background: linear-gradient(90deg, #8a5a2b, #c08a4a); width: 0; transition: width .25s; }
+.qmeta { color: var(--muted); font-size: .85rem; }
+.qtext { font-size: 1.08rem; margin: 6px 0 14px; white-space: normal; }
+.qtext img, .rev img { display: block; max-width: 100%; max-height: 300px; margin: 10px auto; border: 1px solid #ddd; border-radius: 4px; }
+.opt { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; font: inherit; padding: 12px 14px; margin: 0 0 10px;
+       border: 1.5px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; }
+.opt:hover { border-color: var(--navy); }
+.opt.on { border-color: var(--navy); background: var(--pick); }
+.opt .k { flex: 0 0 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--navy); color: var(--navy); display: flex;
+          align-items: center; justify-content: center; font-weight: 700; font-size: .9rem; }
+.opt.on .k { background: var(--navy); color: #fff; }
+.navrow { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+.score { font-size: 4rem; font-weight: 800; color: var(--navy); margin: 4px 0 0; line-height: 1.1; }
+.pct { color: var(--muted); margin: 0 0 6px; }
+.face { font-size: 5rem; line-height: 1; margin: 10px 0 0; }
+.msg { font-size: 1.2rem; font-weight: 700; margin: 8px 0 4px; }
+.rev { border: 1px solid var(--line); border-left-width: 5px; border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; }
+.rev.right { border-left-color: var(--ok); }
+.rev.wrong { border-left-color: var(--bad); }
+.rev .yours { color: var(--bad); }
+.rev.right .yours { color: var(--ok); }
+.rev .correct { color: var(--ok); font-weight: 600; }
+.rev .why { color: #444; font-size: .93rem; margin-top: 4px; }
+.tag { display: inline-block; font-size: .72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; margin-left: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+td.n { text-align: right; white-space: nowrap; }
+.empty { color: var(--muted); text-align: center; padding: 20px 0; }
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+[hidden] { display: none !important; }
+@media (max-width: 600px) {
+  html { font-size: 16px; }
+  body { margin: 16px auto; padding: 0 16px 50px; }
+  .score { font-size: 3.2rem; }
+  .card { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="top-nav"><a href="index.html">&larr; Index</a><a href="#" id="navHistory">My results</a></div>
+<canvas id="confetti" hidden></canvas>
+
+<!-- 1. Home -->
+<section id="home">
+  <h1>Choose the Correct Answer</h1>
+  <p class="sub">ICSE Class 10 quiz &middot; pick a subject, choose how many questions, see your score at the end</p>
+  <div class="card center">
+    <p style="margin-top:0">Questions come one at a time. Pick an answer and press <b>Next</b>.<br>
+      Your score and the correct answers are shown only when you finish.</p>
+    <button class="btn big" id="startBtn">Start</button>
+  </div>
+</section>
+
+<!-- 2. Setup -->
+<section id="setup" hidden>
+  <h2>1. Choose a subject</h2>
+  <div id="subjects"><p class="hint">Loading subjects&hellip;</p></div>
+  <div id="setupMore" hidden>
+    <h2>2. Chapters</h2>
+    <div class="card">
+      <label><input type="checkbox" id="allCh" checked> All chapters of <b id="subjName"></b></label>
+      <details id="chBox"><summary>Choose chapters</summary><div class="chlist" id="chList"></div></details>
+      <p class="hint" id="poolInfo" style="margin-bottom:0"></p>
+    </div>
+    <h2>3. How many questions do you want to answer?</h2>
+    <div class="card">
+      <div class="chips" id="counts"></div>
+      <div class="row" style="margin-top:12px"><span class="hint">or type a number:</span>
+        <input type="number" id="countIn" min="1" step="1" inputmode="numeric"></div>
+    </div>
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="btn ghost" id="backHome">&larr; Back</button>
+      <button class="btn big" id="goBtn">Begin quiz &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Quiz -->
+<section id="quiz" hidden>
+  <div class="spread"><span class="qmeta" id="qPos"></span><span class="qmeta" id="qDone"></span></div>
+  <div class="bar"><div id="barFill"></div></div>
+  <div class="card">
+    <div class="qmeta" id="qChapter"></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+  </div>
+  <div class="navrow">
+    <button class="btn ghost" id="prevBtn">&larr; Previous</button>
+    <button class="btn" id="nextBtn">Next &rarr;</button>
+  </div>
+  <p class="center" style="margin-top:22px"><a href="#" id="quitBtn" class="hint">Quit this quiz</a></p>
+</section>
+
+<!-- 4. Results -->
+<section id="results" hidden>
+  <div class="card center">
+    <div class="face" id="rFace"></div>
+    <div class="msg" id="rMsg"></div>
+    <div class="score" id="rScore"></div>
+    <div class="pct" id="rPct"></div>
+    <div class="hint" id="rInfo"></div>
+    <div class="row" style="justify-content:center;margin-top:16px">
+      <button class="btn" id="againBtn">Try another set</button>
+      <button class="btn ghost" id="homeBtn">Change subject</button>
+    </div>
+  </div>
+  <div class="spread" style="margin-top:24px"><h2 style="margin:0">Check your answers</h2>
+    <label class="hint"><input type="checkbox" id="onlyWrong"> Show only mistakes</label></div>
+  <div id="review" style="margin-top:12px"></div>
+</section>
+
+<!-- 5. History -->
+<section id="history" hidden>
+  <h2>My results</h2>
+  <p class="hint">Saved on this device and browser only.</p>
+  <div class="card" style="overflow-x:auto"><div id="histTable"></div></div>
+  <div class="row" style="margin-top:16px;justify-content:space-between">
+    <button class="btn ghost" id="histBack">&larr; Back</button>
+    <span class="row"><button class="btn ghost" id="histClear">Clear history</button>
+      <button class="btn" id="histDownload">Download results</button></span>
+  </div>
+</section>
+
+<script>
+(function () {
+  "use strict";
+  var KEY_HIST = "icseQuiz.v1.history", KEY_SEEN = "icseQuiz.v1.seen";
+  var $ = function (id) { return document.getElementById(id); };
+  var screens = ["home", "setup", "quiz", "results", "history"];
+  var subjects = [], data = null, chosenCount = 20, run = null, prevScreen = "home";
+
+  function show(name) {
+    if (name !== "history") prevScreen = name;
+    screens.forEach(function (s) { $(s).hidden = s !== name; });
+    window.scrollTo(0, 0);
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function text(s) { return esc(s).replace(/\n/g, "<br>"); }
+  function load(key, dflt) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : dflt; } catch (e) { return dflt; } }
+  function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  // Options that refer to other options (or Assertion-Reason codes) keep their printed order.
+  var FIXED = /\b(above|these)\b|\((?:[a-d]|i{1,3}|iv)\)|^\s*(?:i{1,3}|iv|[PQRS])\b(?:\s*(?:,|and)\s*(?:i{1,3}|iv|[PQRS])\b)+|^\s*[1-4]\s*(?:,|and)/i;
+  function canShuffle(it) {
+    if (/^Assertion/.test(it.q)) return false;
+    return !it.o.some(function (o) { return FIXED.test(o); });
+  }
+
+  // ---------- subjects ----------
+  // Data files are plain scripts (not fetch) so the page works on the website AND opened from disk.
+  function loadScript(src) {
+    return new Promise(function (ok, fail) {
+      var s = document.createElement("script");
+      s.src = src + "?v=" + Date.now(); s.onload = ok; s.onerror = fail;
+      document.head.appendChild(s);
+    });
+  }
+  loadScript("quiz/subjects.js").then(function () { return window.QUIZ_SUBJECTS || []; }).then(function (list) {
+    subjects = list;
+    var box = $("subjects"); box.innerHTML = "";
+    list.forEach(function (s) {
+      var b = document.createElement("button");
+      b.className = "subject";
+      b.innerHTML = "<b>" + esc(s.subject) + "</b><span>" + s.count + " questions</span>";
+      b.onclick = function () { pickSubject(s); };
+      box.appendChild(b);
+    });
+    if (!list.length) box.innerHTML = "<p class='empty'>No quiz subjects yet.</p>";
+  }).catch(function () {
+    $("subjects").innerHTML = "<p class='empty'>Could not load the quiz questions. Please check your internet connection and reload.</p>";
+  });
+
+  function pickSubject(s) {
+    $("subjects").querySelectorAll(".subject").forEach(function (b) { b.style.borderColor = ""; });
+    var have = window.QUIZ_DATA && window.QUIZ_DATA[s.file];
+    (have ? Promise.resolve() : loadScript("quiz/" + s.file)).then(function () { return window.QUIZ_DATA[s.file]; }).then(function (d) {
+      data = d;
+      $("subjName").textContent = d.subject;
+      var chl = $("chList"); chl.innerHTML = "";
+      Object.keys(d.chapters).sort(function (a, b) { return a - b; }).forEach(function (no) {
+        var n = d.items.filter(function (i) { return String(i.c) === String(no); }).length;
+        var lab = document.createElement("label");
+        lab.innerHTML = "<input type='checkbox' value='" + no + "' checked> " + esc(no + ". " + d.chapters[no]) +
+          " <span class='hint'>(" + n + ")</span>";
+        chl.appendChild(lab);
+      });
+      $("allCh").checked = true;
+      $("setupMore").hidden = false;
+      updatePool();
+      $("setupMore").scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () { alert("Could not load " + s.subject + " questions. Please try again."); });
+  }
+
+  function chosenChapters() {
+    return Array.prototype.slice.call($("chList").querySelectorAll("input:checked")).map(function (c) { return Number(c.value); });
+  }
+  function pool() {
+    var ch = chosenChapters();
+    return data.items.filter(function (i) { return ch.indexOf(i.c) >= 0; });
+  }
+  function updatePool() {
+    var n = pool().length;
+    $("poolInfo").textContent = n + " questions available in the chosen chapters.";
+    var box = $("counts"); box.innerHTML = "";
+    [10, 20, 30, 50].filter(function (c) { return c <= n; }).forEach(function (c) {
+      var b = document.createElement("button");
+      b.className = "chip" + (c === chosenCount ? " on" : "");
+      b.textContent = c;
+      b.onclick = function () { chosenCount = c; $("countIn").value = ""; updatePool(); };
+      box.appendChild(b);
+    });
+    if (chosenCount > n) chosenCount = Math.min(20, n);
+    $("countIn").max = n;
+    $("goBtn").disabled = n === 0;
+  }
+  $("allCh").onchange = function () {
+    $("chList").querySelectorAll("input").forEach(function (c) { c.checked = $("allCh").checked; });
+    if (!$("allCh").checked) $("chBox").open = true;
+    updatePool();
+  };
+  $("chList").onchange = function () {
+    var all = $("chList").querySelectorAll("input"), on = $("chList").querySelectorAll("input:checked");
+    $("allCh").checked = all.length === on.length;
+    updatePool();
+  };
+  $("countIn").oninput = function () {
+    var v = parseInt($("countIn").value, 10);
+    if (v > 0) { chosenCount = v; $("counts").querySelectorAll(".chip").forEach(function (c) { c.classList.remove("on"); }); }
+  };
+
+  // ---------- picking questions: ones not seen recently come first ----------
+  function pickQuestions(p, n) {
+    var seenAll = load(KEY_SEEN, {}), seen = seenAll[data.subject] || [];
+    var unseen = p.filter(function (i) { return seen.indexOf(i.id) < 0; });
+    var picked;
+    if (unseen.length >= n) picked = shuffle(unseen).slice(0, n);
+    else {
+      var rest = shuffle(p.filter(function (i) { return seen.indexOf(i.id) >= 0; }));
+      picked = shuffle(unseen.concat(rest.slice(0, n - unseen.length)));
+      seenAll[data.subject] = [];   // everything has been seen once: start a fresh round
+      save(KEY_SEEN, seenAll);
+    }
+    return picked;
+  }
+  function markSeen(ids) {
+    var seenAll = load(KEY_SEEN, {}), seen = seenAll[data.subject] || [];
+    ids.forEach(function (id) { if (seen.indexOf(id) < 0) seen.push(id); });
+    seenAll[data.subject] = seen;
+    save(KEY_SEEN, seenAll);
+  }
+
+  // ---------- quiz ----------
+  $("startBtn").onclick = function () { show("setup"); };
+  $("backHome").onclick = function () { show("home"); };
+  $("goBtn").onclick = function () {
+    var p = pool();
+    var typed = parseInt($("countIn").value, 10);
+    var n = typed > 0 ? typed : chosenCount;
+    if (n > p.length) { alert("Only " + p.length + " questions are available. Please choose " + p.length + " or fewer."); return; }
+    startRun(pickQuestions(p, n));
+  };
+  function startRun(items) {
+    var chs = chosenChapters();
+    run = {
+      subject: data.subject,
+      chapters: chs.length === Object.keys(data.chapters).length ? "All chapters" :
+        chs.map(function (c) { return "Ch " + c; }).join(", "),
+      qs: items.map(function (it) {
+        var order = [0, 1, 2, 3];
+        if (canShuffle(it)) shuffle(order);
+        return { it: it, order: order, pick: null };
+      }),
+      i: 0, started: new Date()
+    };
+    show("quiz");
+    render();
+  }
+  function render() {
+    var n = run.qs.length, cur = run.qs[run.i], it = cur.it;
+    var done = run.qs.filter(function (q) { return q.pick !== null; }).length;
+    $("qPos").textContent = "Question " + (run.i + 1) + " of " + n;
+    $("qDone").textContent = done + " answered";
+    $("barFill").style.width = (100 * done / n) + "%";
+    $("qChapter").textContent = "Chapter " + it.c + " · " + (data.chapters[it.c] || "");
+    var html = text(it.q);
+    (it.img || []).forEach(function (src) { html += "<img src='" + esc(src) + "' alt='Figure for this question'>"; });
+    $("qText").innerHTML = html;
+    var box = $("qOpts"); box.innerHTML = "";
+    cur.order.forEach(function (oi, pos) {
+      var b = document.createElement("button");
+      b.className = "opt" + (cur.pick === oi ? " on" : "");
+      b.innerHTML = "<span class='k'>" + "ABCD"[pos] + "</span><span>" + text(it.o[oi]) + "</span>";
+      b.onclick = function () { cur.pick = oi; render(); };
+      box.appendChild(b);
+    });
+    $("prevBtn").disabled = run.i === 0;
+    $("nextBtn").innerHTML = run.i === n - 1 ? "Finish quiz &#10003;" : "Next &rarr;";
+    $("nextBtn").disabled = cur.pick === null && run.i < n - 1;
+  }
+  $("prevBtn").onclick = function () { if (run.i > 0) { run.i--; render(); window.scrollTo(0, 0); } };
+  $("nextBtn").onclick = function () {
+    if (run.i < run.qs.length - 1) { run.i++; render(); window.scrollTo(0, 0); return; }
+    var left = run.qs.filter(function (q) { return q.pick === null; }).length;
+    if (left && !confirm(left + " question(s) not answered yet. They will be marked wrong. Finish anyway?")) return;
+    finish();
+  };
+  $("quitBtn").onclick = function (e) {
+    e.preventDefault();
+    if (confirm("Quit this quiz? Your answers will not be saved.")) { run = null; show("setup"); }
+  };
+  document.addEventListener("keydown", function (e) {
+    if ($("quiz").hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key.toUpperCase(), idx = "ABCD".indexOf(k);
+    if (idx < 0 && /^[1-4]$/.test(k)) idx = Number(k) - 1;
+    if (idx >= 0) { var cur = run.qs[run.i]; cur.pick = cur.order[idx]; render(); }
+    else if (e.key === "Enter" && !$("nextBtn").disabled) $("nextBtn").click();
+  });
+
+  // ---------- results ----------
+  var BANDS = [
+    [100, "🏆", "Perfect score! Brilliant!", true],
+    [80, "🎉", "Excellent work!", true],
+    [60, "👍", "Good job! A little more practice and you'll ace it.", false],
+    [40, "🙂", "Not bad. Go through the answers below and try again.", false],
+    [0, "😢", "Don't give up! Read the answers below and try another set.", false]
+  ];
+  function finish() {
+    var n = run.qs.length;
+    var right = run.qs.filter(function (q) { return q.pick === q.it.a; }).length;
+    var pct = Math.round(100 * right / n);
+    var band = BANDS.filter(function (b) { return pct >= b[0]; })[0];
+    $("rFace").textContent = band[1];
+    $("rMsg").textContent = band[2];
+    $("rScore").textContent = right + "/" + n;
+    $("rPct").textContent = pct + "%";
+    $("rInfo").textContent = run.subject + " · " + run.chapters;
+    markSeen(run.qs.map(function (q) { return q.it.id; }));
+    var hist = load(KEY_HIST, []);
+    hist.unshift({ when: new Date().toISOString(), subject: run.subject, chapters: run.chapters, right: right, total: n, pct: pct,
+                   mins: Math.max(1, Math.round((new Date() - run.started) / 60000)),
+                   wrong: run.qs.filter(function (q) { return q.pick !== q.it.a; }).map(function (q) { return q.it.id; }) });
+    var saved = save(KEY_HIST, hist.slice(0, 500));
+    if (!saved) $("rInfo").textContent += " · (this browser is not saving results)";
+    $("onlyWrong").checked = right < n;
+    renderReview();
+    show("results");
+    if (band[3]) confetti();
+  }
+  function renderReview() {
+    var only = $("onlyWrong").checked, box = $("review"), html = "";
+    run.qs.forEach(function (q, k) {
+      var it = q.it, ok = q.pick === it.a;
+      if (only && ok) return;
+      html += "<div class='rev " + (ok ? "right" : "wrong") + "'><div class='qmeta'>Q" + (k + 1) + " · Chapter " + it.c +
+        (it.m ? "<span class='tag'>practice question</span>" : "") + "</div><div>" + text(it.q) + "</div>";
+      (it.img || []).forEach(function (src) { html += "<img src='" + esc(src) + "' alt='Figure for this question'>"; });
+      html += "<div class='yours'>" + (ok ? "✔ " : "✘ ") + "Your answer: " +
+        (q.pick === null ? "<i>not answered</i>" : text(it.o[q.pick])) + "</div>";
+      if (!ok) html += "<div class='correct'>Correct answer: " + text(it.o[it.a]) + "</div>";
+      if (it.e) html += "<div class='why'>" + text(it.e) + "</div>";
+      html += "</div>";
+    });
+    box.innerHTML = html || "<p class='empty'>No mistakes — every answer was right! 🎉</p>";
+  }
+  $("onlyWrong").onchange = renderReview;
+  $("againBtn").onclick = function () {
+    var p = pool(), n = run.qs.length;
+    startRun(pickQuestions(p, Math.min(n, p.length)));
+  };
+  $("homeBtn").onclick = function () { show("setup"); };
+
+  // ---------- celebration ----------
+  function confetti() {
+    var cv = $("confetti");
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    cv.hidden = false;
+    var ctx = cv.getContext("2d"), W = cv.width = innerWidth, H = cv.height = innerHeight;
+    var cols = ["#8a5a2b", "#2c3e50", "#e0a526", "#2f7d32", "#c0392b", "#3a7bd5"], ps = [];
+    for (var i = 0; i < 160; i++) ps.push({ x: Math.random() * W, y: -20 - Math.random() * H * .6, r: 4 + Math.random() * 5,
+      vx: -1.5 + Math.random() * 3, vy: 2 + Math.random() * 3.5, a: Math.random() * 6, va: -.2 + Math.random() * .4,
+      c: cols[i % cols.length] });
+    var t0 = performance.now();
+    (function frame(t) {
+      ctx.clearRect(0, 0, W, H);
+      ps.forEach(function (p) {
+        p.x += p.vx; p.y += p.vy; p.a += p.va;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c;
+        ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); ctx.restore();
+      });
+      if (t - t0 < 3500) requestAnimationFrame(frame); else { ctx.clearRect(0, 0, W, H); cv.hidden = true; }
+    })(t0);
+  }
+
+  // ---------- history ----------
+  function renderHistory() {
+    var hist = load(KEY_HIST, []);
+    if (!hist.length) { $("histTable").innerHTML = "<p class='empty'>No quizzes finished yet.</p>"; return; }
+    var html = "<table><tr><th>Date</th><th>Subject</th><th>Chapters</th><th class='n'>Score</th><th class='n'>%</th></tr>";
+    hist.forEach(function (h) {
+      var d = new Date(h.when);
+      html += "<tr><td>" + esc(d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })) +
+        "</td><td>" + esc(h.subject) + "</td><td>" + esc(h.chapters) + "</td><td class='n'><b>" + h.right + "/" + h.total +
+        "</b></td><td class='n'>" + h.pct + "%</td></tr>";
+    });
+    $("histTable").innerHTML = html + "</table>";
+  }
+  $("navHistory").onclick = function (e) { e.preventDefault(); renderHistory(); show("history"); };
+  $("histBack").onclick = function () { show(prevScreen === "history" ? "home" : prevScreen); };
+  $("histClear").onclick = function () {
+    if (confirm("Delete all saved results on this device? This cannot be undone.")) { save(KEY_HIST, []); renderHistory(); }
+  };
+  $("histDownload").onclick = function () {
+    var hist = load(KEY_HIST, []);
+    if (!hist.length) { alert("There are no results to download yet."); return; }
+    var rows = [["Date", "Time", "Subject", "Chapters", "Correct", "Total", "Percent", "Minutes"]];
+    hist.forEach(function (h) {
+      var d = new Date(h.when);
+      rows.push([d.toLocaleDateString(), d.toLocaleTimeString(), h.subject, h.chapters, h.right, h.total, h.pct, h.mins || ""]);
+    });
+    var csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" }));
+    a.download = "quiz-results-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+})();
+</script>
+</body>
+</html>
