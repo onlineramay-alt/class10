@@ -10,6 +10,11 @@ window.QUIZ_SUBJECTS=[
   "count": 622
  },
  {
+  "subject": "History & Civics",
+  "file": "history_civics.js",
+  "count": 893
+ },
+ {
   "subject": "Mathematics",
   "file": "mathematics.js",
   "count": 1057
