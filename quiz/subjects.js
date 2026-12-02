@@ -2,7 +2,7 @@ window.QUIZ_SUBJECTS=[
  {
   "subject": "Biology",
   "file": "biology.js",
-  "count": 1150
+  "count": 1149
  },
  {
   "subject": "Chemistry",
@@ -32,6 +32,6 @@ window.QUIZ_SUBJECTS=[
  {
   "subject": "Physics",
   "file": "physics.js",
-  "count": 842
+  "count": 840
  }
 ];
