@@ -7,7 +7,7 @@ window.QUIZ_SUBJECTS=[
  {
   "subject": "Chemistry",
   "file": "chemistry.js",
-  "count": 622
+  "count": 643
  },
  {
   "subject": "Geography",
