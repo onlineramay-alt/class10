@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICSE Class 10 Short-Answer Practice</title>
+<style>
+:root { --ink:#1a1a1a; --navy:#2c3e50; --brown:#8a5a2b; --muted:#4b5a6b; --line:#d8d4c8; --soft:#f6f4ef; --ok:#2f7d32; --okbg:#eaf5ea; }
+* { box-sizing: border-box; }
+html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+body { font-family: Aptos, 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+       max-width: 800px; margin: 28px auto; padding: 0 20px 70px; color: var(--ink); line-height: 1.55; background: #fff; }
+a { color: var(--navy); }
+.top-nav { font-size: .85rem; margin-bottom: 18px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.top-nav a { text-decoration: none; }
+h1 { font-size: 1.75rem; text-align: center; margin: 0 0 4px; }
+h2 { font-size: 1.2rem; color: var(--navy); margin: 22px 0 10px; }
+.sub { text-align: center; color: var(--muted); margin: 0 0 22px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; background: #fff; margin-bottom: 14px; }
+.btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 20px; cursor: pointer; border: 1.5px solid var(--navy); background: var(--navy); color: #fff; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.ghost { background: #fff; color: var(--navy); }
+.btn.big { font-size: 1.1rem; padding: 13px 30px; }
+.btn.claude { background: #c15f3c; border-color: #c15f3c; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.spread { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.center { text-align: center; }
+.hint { color: var(--muted); font-size: .86rem; }
+.subject { display: block; width: 100%; text-align: left; font: inherit; padding: 14px 16px; margin: 0 0 10px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; }
+.subject:hover, .subject.on { border-color: var(--navy); }
+.subject.on { background: #e8eef6; }
+.subject b { font-size: 1.1rem; color: var(--navy); }
+.subject span { float: right; color: var(--muted); font-size: .9rem; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--navy); font-weight: 600; }
+.chlist label { display: block; padding: 4px 0; font-size: .95rem; }
+.mix { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; align-items: center; }
+.mix small { color: var(--muted); display: block; }
+input[type=number] { font: inherit; width: 84px; padding: 7px 8px; border: 1.5px solid var(--line); border-radius: 8px; }
+input[type=text] { font: inherit; width: 100%; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 8px; }
+textarea { font: inherit; width: 100%; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 8px; resize: vertical; line-height: 1.45; }
+input:focus, textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px #e8eef6; }
+.sec { background: var(--soft); border-left: 5px solid var(--brown); border-radius: 6px; padding: 10px 14px; margin: 26px 0 12px; }
+.sec b { color: var(--navy); font-size: 1.05rem; }
+.sec .hint { display: block; }
+.q { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; }
+.q .meta { color: var(--muted); font-size: .8rem; }
+.q .qt { margin: 3px 0 9px; font-size: 1.04rem; }
+.q .qt .no { font-weight: 700; color: var(--navy); margin-right: 6px; }
+.q .mk { float: right; font-weight: 700; color: var(--brown); margin-left: 10px; }
+.cnt { text-align: right; color: var(--muted); font-size: .78rem; }
+.cnt.over { color: #b3261e; font-weight: 600; }
+.bar { height: 8px; background: #e7e3d8; border-radius: 6px; overflow: hidden; margin: 6px 0 10px; }
+.bar > div { height: 100%; background: linear-gradient(90deg, #8a5a2b, #c08a4a); width: 0; transition: width .2s; }
+.sticky { position: sticky; top: 0; background: #fffffff0; backdrop-filter: blur(3px); padding: 8px 0 2px; z-index: 5; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+pre.prompt { white-space: pre-wrap; word-wrap: break-word; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font: .88rem/1.5 Consolas, 'Cascadia Mono', monospace; max-height: 340px; overflow: auto; margin: 8px 0 12px; }
+ol.steps { padding-left: 22px; margin: 8px 0; }
+ol.steps li { margin: 6px 0; }
+.done-msg { color: var(--ok); font-weight: 600; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+[hidden] { display: none !important; }
+@media (max-width: 600px) { html { font-size: 16px; } body { margin: 16px auto; padding: 0 14px 50px; } .card { padding: 14px; } }
+@media print { .top-nav, .btn, .sticky, #setup, #finish { display: none; } }
+</style>
+</head>
+<body>
+<div class="top-nav"><a href="index.html">&larr; Index</a><a href="quiz.html">Multiple-choice quiz</a></div>
+
+<!-- 1. Setup -->
+<section id="setup">
+  <h1>Short-Answer Practice</h1>
+  <p class="sub">One word &middot; one line &middot; two lines &middot; three lines &mdash; write your answers, then have Claude mark them</p>
+  <div class="card">
+    <ol class="steps" style="margin-top:0">
+      <li>Choose a subject and how many questions of each length you want.</li>
+      <li>Type your answers. Nothing is shown to you until you finish.</li>
+      <li>Download your <b>answer sheet</b>, then press <b>Open Claude</b> &mdash; the marking request is already written for you. Attach the sheet and send.</li>
+    </ol>
+  </div>
+
+  <h2>1. Subject</h2>
+  <div id="subjects"><p class="hint">Loading subjects&hellip;</p></div>
+
+  <div id="more" hidden>
+    <h2>2. Chapters</h2>
+    <div class="card">
+      <label><input type="checkbox" id="allCh" checked> All chapters of <b id="subjName"></b></label>
+      <details id="chBox"><summary>Choose chapters</summary><div class="chlist" id="chList"></div></details>
+    </div>
+    <h2>3. How many questions of each length?</h2>
+    <div class="card">
+      <div class="mix" id="mix"></div>
+      <p class="hint" style="margin-bottom:0" id="mixTotal"></p>
+    </div>
+    <div class="row" style="margin-top:18px;justify-content:flex-end">
+      <button class="btn big" id="goBtn">Begin &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Paper -->
+<section id="paper" hidden>
+  <div class="sticky">
+    <div class="spread"><b id="pTitle"></b><span class="hint" id="pCount"></span></div>
+    <div class="bar"><div id="pBar"></div></div>
+  </div>
+  <div id="pBody"></div>
+  <div class="row" style="margin-top:24px;justify-content:space-between">
+    <a href="#" id="quitBtn" class="hint">Quit without saving</a>
+    <button class="btn big" id="finishBtn">Finish &amp; create answer sheet &rarr;</button>
+  </div>
+</section>
+
+<!-- 3. Finish -->
+<section id="finish" hidden>
+  <h1 style="font-size:1.5rem">Your answer sheet is ready</h1>
+  <p class="sub" id="fInfo"></p>
+
+  <div class="card">
+    <h2 style="margin-top:0">Step 1 &mdash; Download the answer sheet</h2>
+    <div class="row" style="margin-bottom:8px"><label class="hint">Your name (optional, goes on the sheet)&nbsp;</label>
+      <input type="text" id="who" style="max-width:240px" maxlength="40"></div>
+    <button class="btn big" id="dlBtn">Download answer sheet (.txt)</button>
+    <span class="done-msg" id="dlOk" hidden>&nbsp;&#10003; Downloaded</span>
+    <p class="hint" style="margin-bottom:0">The sheet holds your answers and, at the bottom, the model answers Claude will mark against.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Step 2 &mdash; Send it to Claude</h2>
+    <p style="margin-top:0">This prompt is ready to go. <b>Open Claude</b> puts it in a new chat for you; then attach the file you downloaded and send.</p>
+    <pre class="prompt" id="promptBox"></pre>
+    <div class="row">
+      <button class="btn claude big" id="openBtn">Open Claude with this prompt &#8599;</button>
+      <button class="btn ghost" id="copyPromptBtn">Copy prompt</button>
+    </div>
+    <p class="hint" id="copyOk" hidden style="margin-bottom:0">Copied.</p>
+    <details>
+      <summary>Can't attach the file? Paste everything instead</summary>
+      <p class="hint">This copies the prompt <i>and</i> your whole sheet as one block of text. Open Claude, paste, send.</p>
+      <div class="row"><button class="btn ghost" id="copyAllBtn">Copy prompt + answer sheet</button>
+        <a class="hint" href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai/new &#8599;</a></div>
+      <p class="hint" id="copyAllOk" hidden>Copied &mdash; now paste it into Claude.</p>
+    </details>
+  </div>
+
+  <div class="row" style="justify-content:space-between">
+    <button class="btn ghost" id="backBtn">&larr; Edit my answers</button>
+    <button class="btn ghost" id="againBtn">Start a new set</button>
+  </div>
+</section>
+
+<script>
+(function () {
+  "use strict";
+  var KEY_SEEN = "icseSA.v1.seen", KEY_DRAFT = "icseSA.v1.draft", KEY_NAME = "icseSA.v1.name";
+  var $ = function (id) { return document.getElementById(id); };
+  var screens = ["setup", "paper", "finish"];
+  var LEVELS = [
+    { L: 1, name: "One word",     sec: "A", rows: 1, limit: 3,  note: "answer in a single word or term" },
+    { L: 2, name: "One line",     sec: "B", rows: 2, limit: 18, note: "answer in one line (about 12-15 words)" },
+    { L: 3, name: "Two lines",    sec: "C", rows: 3, limit: 40, note: "answer in two lines (about 25-30 words)" },
+    { L: 4, name: "Three lines",  sec: "D", rows: 4, limit: 65, note: "answer in three lines (about 40-50 words)" }
+  ];
+  var subjects = [], data = null, run = null;
+
+  function show(n) { screens.forEach(function (s) { $(s).hidden = s !== n; }); window.scrollTo(0, 0); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function load(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function words(s) { s = s.trim(); return s ? s.split(/\s+/).length : 0; }
+  function loadScript(src) {
+    return new Promise(function (ok, fail) {
+      var s = document.createElement("script"); s.src = src + "?v=" + Date.now(); s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+    });
+  }
+
+  // ---------- subjects ----------
+  loadScript("shortanswer/subjects.js").then(function () { subjects = window.SA_SUBJECTS || []; drawSubjects(); })
+    .catch(function () { $("subjects").innerHTML = "<p class='hint'>Could not load the questions. Please check your connection and reload.</p>"; });
+  function drawSubjects() {
+    var box = $("subjects"); box.innerHTML = "";
+    subjects.forEach(function (s) {
+      var b = document.createElement("button");
+      b.className = "subject"; b.innerHTML = "<b>" + esc(s.subject) + "</b><span>" + s.count + " questions</span>";
+      b.onclick = function () { pick(s, b); };
+      box.appendChild(b);
+    });
+  }
+  function pick(s, btn) {
+    document.querySelectorAll(".subject").forEach(function (b) { b.classList.remove("on"); });
+    btn.classList.add("on");
+    var have = window.SA_DATA && window.SA_DATA[s.file];
+    (have ? Promise.resolve() : loadScript("shortanswer/" + s.file)).then(function () {
+      data = window.SA_DATA[s.file];
+      $("subjName").textContent = data.subject;
+      var chl = $("chList"); chl.innerHTML = "";
+      Object.keys(data.chapters).sort(function (a, b) { return a - b; }).forEach(function (no) {
+        var n = data.items.filter(function (i) { return String(i.c) === no; }).length;
+        var lab = document.createElement("label");
+        lab.innerHTML = "<input type='checkbox' value='" + no + "' checked> " + esc(no + ". " + data.chapters[no]) + " <span class='hint'>(" + n + ")</span>";
+        chl.appendChild(lab);
+      });
+      $("allCh").checked = true; $("more").hidden = false; drawMix();
+      $("more").scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () { alert("Could not load " + s.subject + ". Please try again."); });
+  }
+  function chosen() { return Array.prototype.map.call($("chList").querySelectorAll("input:checked"), function (c) { return Number(c.value); }); }
+  function pool(L) { var ch = chosen(); return data.items.filter(function (i) { return i.L === L && ch.indexOf(i.c) >= 0; }); }
+  var want = { 1: 5, 2: 5, 3: 5, 4: 3 };
+  function drawMix() {
+    var box = $("mix"); box.innerHTML = "";
+    LEVELS.forEach(function (lv) {
+      var n = pool(lv.L).length;
+      if (want[lv.L] > n) want[lv.L] = n;
+      var l = document.createElement("div");
+      l.innerHTML = "<b>" + lv.name + "</b><small>" + lv.note + " &middot; " + n + " available</small>";
+      var inp = document.createElement("input");
+      inp.type = "number"; inp.min = 0; inp.max = n; inp.value = want[lv.L]; inp.disabled = n === 0; inp.setAttribute("inputmode", "numeric");
+      inp.oninput = function () { var v = parseInt(inp.value, 10); want[lv.L] = isNaN(v) ? 0 : Math.max(0, Math.min(v, n)); total(); };
+      box.appendChild(l); box.appendChild(inp);
+    });
+    total();
+  }
+  function total() {
+    var t = LEVELS.reduce(function (a, lv) { return a + want[lv.L]; }, 0);
+    var m = 0; LEVELS.forEach(function (lv) { m += want[lv.L] * (lv.L === 1 || lv.L === 2 ? 1 : lv.L === 3 ? 2 : 3); });
+    $("mixTotal").textContent = t + " question" + (t === 1 ? "" : "s") + " in all.";
+    $("goBtn").disabled = t === 0;
+  }
+  $("allCh").onchange = function () {
+    $("chList").querySelectorAll("input").forEach(function (c) { c.checked = $("allCh").checked; });
+    if (!$("allCh").checked) $("chBox").open = true; drawMix();
+  };
+  $("chList").onchange = function () {
+    var a = $("chList").querySelectorAll("input"), o = $("chList").querySelectorAll("input:checked");
+    $("allCh").checked = a.length === o.length; drawMix();
+  };
+
+  // ---------- choose questions: ones not seen recently first ----------
+  function choose(L, n) {
+    var p = pool(L), seenAll = load(KEY_SEEN, {}), seen = seenAll[data.subject] || [];
+    var unseen = p.filter(function (i) { return seen.indexOf(i.id) < 0; });
+    if (unseen.length >= n) return shuffle(unseen).slice(0, n);
+    var rest = shuffle(p.filter(function (i) { return seen.indexOf(i.id) >= 0; }));
+    var r = shuffle(unseen).concat(rest.slice(0, n - unseen.length));
+    seenAll[data.subject] = unseen.length ? seen : [];   // everything seen once: start a fresh round
+    save(KEY_SEEN, seenAll);
+    return r;
+  }
+  function markSeen(items) {
+    var all = load(KEY_SEEN, {}), s = all[data.subject] || [];
+    items.forEach(function (i) { if (s.indexOf(i.id) < 0) s.push(i.id); });
+    all[data.subject] = s; save(KEY_SEEN, all);
+  }
+
+  // ---------- paper ----------
+  $("goBtn").onclick = function () {
+    var qs = [], n = 0;
+    LEVELS.forEach(function (lv) { choose(lv.L, want[lv.L]).forEach(function (it) { qs.push({ it: it, lv: lv, ans: "", no: ++n }); }); });
+    var chs = chosen();
+    run = { subject: data.subject, qs: qs, started: new Date(),
+            chapters: chs.length === Object.keys(data.chapters).length ? "All chapters" : chs.map(function (c) { return data.chapters[c]; }).join("; ") };
+    markSeen(qs.map(function (q) { return q.it; }));
+    drawPaper(); show("paper");
+  };
+  function drawPaper() {
+    var body = $("pBody"); body.innerHTML = "";
+    $("pTitle").textContent = run.subject + " — short answers";
+    var cur = null, marks = 0;
+    run.qs.forEach(function (q, idx) {
+      if (!cur || cur !== q.lv.L) {
+        cur = q.lv.L;
+        var cnt = run.qs.filter(function (x) { return x.lv.L === cur; }).length;
+        var h = document.createElement("div"); h.className = "sec";
+        h.innerHTML = "<b>Section " + q.lv.sec + " &mdash; " + q.lv.name + "</b><span class='hint'>" + cnt + " question" + (cnt === 1 ? "" : "s") + " &middot; " + q.lv.note + "</span>";
+        body.appendChild(h);
+      }
+      marks += q.it.m;
+      var d = document.createElement("div"); d.className = "q";
+      d.innerHTML = "<div class='meta'>" + esc(run.subject) + " &middot; Ch " + q.it.c + " " + esc(data.chapters[q.it.c] || "") + "</div>" +
+        "<div class='qt'><span class='mk'>[" + q.it.m + "]</span><span class='no'>" + q.no + ".</span>" + esc(q.it.q) + "</div>";
+      var f;
+      if (q.lv.L === 1) { f = document.createElement("input"); f.type = "text"; f.autocomplete = "off"; f.spellcheck = false; }
+      else { f = document.createElement("textarea"); f.rows = q.lv.rows; f.spellcheck = false; }
+      f.placeholder = "Your answer"; f.value = q.ans;
+      var c = document.createElement("div"); c.className = "cnt";
+      function upd() { var w = words(f.value); c.textContent = w + (w === 1 ? " word" : " words"); c.className = "cnt" + (w > q.lv.limit ? " over" : ""); }
+      f.oninput = function () { q.ans = f.value; upd(); progress(); persist(); };
+      upd(); d.appendChild(f); d.appendChild(c); body.appendChild(d);
+    });
+    run.marks = marks; progress();
+  }
+  function progress() {
+    var done = run.qs.filter(function (q) { return q.ans.trim(); }).length;
+    $("pCount").textContent = done + " of " + run.qs.length + " answered · " + run.marks + " marks";
+    $("pBar").style.width = (100 * done / run.qs.length) + "%";
+  }
+  function persist() { save(KEY_DRAFT, { subject: run.subject, ans: run.qs.map(function (q) { return [q.it.id, q.ans]; }), at: Date.now() }); }
+  $("quitBtn").onclick = function (e) { e.preventDefault(); if (confirm("Quit this set? Your answers will be lost.")) { run = null; show("setup"); } };
+
+  // ---------- answer sheet + prompt ----------
+  function stamp(d) { var p = function (n) { return (n < 10 ? "0" : "") + n; }; return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+  function fileName() { return "ICSE_" + run.subject.replace(/[^A-Za-z]+/g, "") + "_ShortAnswers_" + stamp(new Date()) + ".txt"; }
+  function sheet() {
+    var who = $("who").value.trim(), L = [];
+    L.push("ICSE CLASS 10 — SHORT-ANSWER PRACTICE SHEET");
+    L.push("Subject: " + run.subject);
+    L.push("Chapters: " + run.chapters);
+    L.push("Date: " + stamp(new Date()) + (who ? "    Student: " + who : ""));
+    L.push("Questions: " + run.qs.length + "    Total marks: " + run.marks);
+    L.push("");
+    L.push("INSTRUCTIONS TO THE EVALUATOR (Claude) — please follow these even if no other message came with this file:");
+    instructions().split("\n").slice(1).forEach(function (l) { L.push(l); });
+    L.push("The MARKING KEY at the end of this sheet holds the model answer for every question number.");
+    L.push("");
+    L.push("=================== STUDENT ANSWERS ===================");
+    var cur = 0;
+    run.qs.forEach(function (q) {
+      if (cur !== q.lv.L) { cur = q.lv.L; L.push(""); L.push("--- SECTION " + q.lv.sec + ": " + q.lv.name.toUpperCase() + " (" + q.lv.note + ") ---"); }
+      L.push("");
+      L.push("Q" + q.no + ".  [" + q.it.m + " mark" + (q.it.m === 1 ? "" : "s") + "]  (Ch " + q.it.c + " " + (data.chapters[q.it.c] || "") + ")");
+      L.push("Question: " + q.it.q);
+      L.push("Student's answer: " + (q.ans.trim() ? q.ans.trim().replace(/\s*\n\s*/g, " ") : "[NO ANSWER GIVEN]"));
+    });
+    L.push("");
+    L.push("=================== MARKING KEY (model answers — for the evaluator) ===================");
+    run.qs.forEach(function (q) { L.push("Q" + q.no + " [" + q.it.m + "]: " + q.it.a); });
+    L.push("");
+    L.push("=================== END OF SHEET ===================");
+    return L.join("\r\n");
+  }
+  function instructions() {
+    var P = [];
+    P.push("Please evaluate it like a strict but fair ICSE examiner:");
+    P.push("1. Mark every answer against the MARKING KEY at the end of the sheet. Give marks out of the marks shown for that question; half marks are allowed. Accept different wording if the essential point is the same; do not give marks for a wrong or missing key term. A blank answer gets 0.");
+    P.push("2. Show a table: Q no. | my answer | marks | one-line comment. For any answer that did not get full marks, give the correct answer.");
+    P.push("3. Give my total (out of " + run.marks + ") and the percentage, and the score for each section (one word / one line / two lines / three lines).");
+    P.push("4. Tell me which chapters or topics I am weak in, my usual mistakes (wrong term, too vague, too long, missing point), and what to revise first.");
+    P.push("5. Keep it encouraging and short.");
+    return P.join("\n");
+  }
+  function prompt(attached) {
+    return (attached
+      ? "I have attached my ICSE Class 10 " + run.subject + " short-answer practice sheet (" + fileName() + ")."
+      : "Below is my ICSE Class 10 " + run.subject + " short-answer practice sheet.") + "\n" + instructions();
+  }
+  $("finishBtn").onclick = function () {
+    var blank = run.qs.filter(function (q) { return !q.ans.trim(); }).length;
+    if (blank && !confirm(blank + " question" + (blank === 1 ? " is" : "s are") + " still blank. Create the answer sheet anyway?")) return;
+    $("fInfo").textContent = run.subject + " · " + run.qs.length + " questions · " + run.marks + " marks";
+    $("who").value = load(KEY_NAME, "");
+    $("promptBox").textContent = prompt(true);
+    $("dlOk").hidden = true; $("copyOk").hidden = true; $("copyAllOk").hidden = true;
+    show("finish");
+  };
+  $("who").oninput = function () { save(KEY_NAME, $("who").value); };
+  $("dlBtn").onclick = function () {
+    var blob = new Blob(["\ufeff" + sheet()], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fileName();
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    $("dlOk").hidden = false;
+  };
+  function copy(text, okEl) {
+    function ok() { okEl.hidden = false; }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, fallback); } else fallback();
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); try { document.execCommand("copy"); ok(); } catch (e) { alert("Could not copy. Please select the text and copy it yourself."); }
+      document.body.removeChild(t);
+    }
+  }
+  $("copyPromptBtn").onclick = function () { copy(prompt(true), $("copyOk")); };
+  $("copyAllBtn").onclick = function () { copy(prompt(false) + "\n\n" + sheet().replace(/\r\n/g, "\n"), $("copyAllOk")); };
+  $("openBtn").onclick = function () {
+    var url = "https://claude.ai/new?q=" + encodeURIComponent(prompt(true));
+    copy(prompt(true), $("copyOk"));            // in case the address-bar prefill is ignored, the prompt is on the clipboard
+    window.open(url, "_blank", "noopener");
+  };
+  $("backBtn").onclick = function () { show("paper"); };
+  $("againBtn").onclick = function () { if (confirm("Start a new set? Make sure you have downloaded your answer sheet.")) { run = null; show("setup"); } };
+})();
+</script>
+</body>
+</html>
