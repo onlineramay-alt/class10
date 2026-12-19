@@ -312,8 +312,8 @@ th { color: var(--muted); font-weight: 600; }
     L.push("Date: " + stamp(new Date()) + (who ? "    Student: " + who : ""));
     L.push("Questions: " + run.qs.length + "    Total marks: " + run.marks);
     L.push("");
-    L.push("INSTRUCTIONS TO THE EVALUATOR (Claude) — please follow these even if no other message came with this file:");
-    instructions().split("\n").slice(1).forEach(function (l) { L.push(l); });
+    L.push("INSTRUCTIONS TO THE EVALUATOR (Claude) — follow these even if no other message came with this file.");
+    instructions().split("\n").forEach(function (l) { L.push(l); });
     L.push("The MARKING KEY at the end of this sheet holds the model answer for every question number.");
     L.push("");
     L.push("=================== STUDENT ANSWERS ===================");
@@ -334,12 +334,15 @@ th { color: var(--muted); font-weight: 600; }
   }
   function instructions() {
     var P = [];
-    P.push("Please evaluate it like a strict but fair ICSE examiner:");
-    P.push("1. Mark every answer against the MARKING KEY at the end of the sheet. Give marks out of the marks shown for that question; half marks are allowed. Accept different wording if the essential point is the same; do not give marks for a wrong or missing key term. A blank answer gets 0.");
-    P.push("2. Show a table: Q no. | my answer | marks | one-line comment. For any answer that did not get full marks, give the correct answer.");
-    P.push("3. Give my total (out of " + run.marks + ") and the percentage, and the score for each section (one word / one line / two lines / three lines).");
-    P.push("4. Tell me which chapters or topics I am weak in, my usual mistakes (wrong term, too vague, too long, missing point), and what to revise first.");
-    P.push("5. Keep it encouraging and short.");
+    P.push("Please correct my paper as a strict but fair ICSE examiner and give me the FINAL CORRECTED PAPER, with marks.");
+    P.push("MARKING RULES: Mark each answer against the MARKING KEY at the end of the sheet, out of the marks shown for that question. Full marks if the essential fact or term is correct; part marks (half marks allowed) if only part of what was asked is right; 0 if it is wrong, irrelevant or blank. Accept different wording that makes the same point. Do not give marks for a wrong key term, and do not give a mark for a right term followed by a wrong statement. A spelling slip that does not change the science or fact is not penalised; one that changes the meaning is. Never award more than the marks shown.");
+    P.push("WHAT TO GIVE ME, IN THIS ORDER:");
+    P.push("1. The corrected paper — EVERY question, in order, none skipped. For each: the question number, the question, my answer, the marks awarded out of the maximum, and a verdict (Correct / Partly correct / Wrong / Not attempted).");
+    P.push("2. For every answer that did not get full marks: say exactly where I went wrong (wrong term or fact, missing point, too vague, did not answer what was asked, wrong number of points, key term misspelt, too long or irrelevant) and write the correct answer the way it should be written in the exam.");
+    P.push("3. My total out of " + run.marks + ", the percentage, and my score in each section (one word / one line / two lines / three lines).");
+    P.push("4. A short analysis of my mistakes: the chapters or topics I am weak in and the kinds of errors I repeat.");
+    P.push("5. A revision plan: what to study first, and two or three tips for writing these answers better.");
+    P.push("Be accurate and specific; keep the comments short and encouraging.");
     return P.join("\n");
   }
   function prompt(attached) {
