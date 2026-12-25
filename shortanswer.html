@@ -48,6 +48,9 @@ input:focus, textarea:focus { outline: none; border-color: var(--navy); box-shad
 .q .qt { margin: 3px 0 9px; font-size: 1.04rem; }
 .q .qt .no { font-weight: 700; color: var(--navy); margin-right: 6px; }
 .q .mk { float: right; font-weight: 700; color: var(--brown); margin-left: 10px; }
+.q .src { font-family: 'Times New Roman', Times, 'Liberation Serif', Georgia, serif; font-style: italic; font-size: .85rem; color: #8B5A2B; margin: -5px 0 8px; }
+.q .src.pp { color: #1F4E9E; }
+.srcpick label { display: block; padding: 3px 0; }
 .cnt { text-align: right; color: var(--muted); font-size: .78rem; }
 .cnt.over { color: #b3261e; font-weight: 600; }
 .bar { height: 8px; background: #e7e3d8; border-radius: 6px; overflow: hidden; margin: 6px 0 10px; }
@@ -89,7 +92,12 @@ th { color: var(--muted); font-weight: 600; }
       <label><input type="checkbox" id="allCh" checked> All chapters of <b id="subjName"></b></label>
       <details id="chBox"><summary>Choose chapters</summary><div class="chlist" id="chList"></div></details>
     </div>
-    <h2>3. How many questions of each length?</h2>
+    <h2>3. Questions from</h2>
+    <div class="card srcpick">
+      <label><input type="radio" name="src" value="all" checked> All questions <span class="hint" id="srcAllN"></span></label>
+      <label><input type="radio" name="src" value="past"> Past ICSE papers, specimen papers and CISCE practice questions only <span class="hint" id="srcPastN"></span></label>
+    </div>
+    <h2>4. How many questions of each length?</h2>
     <div class="card">
       <div class="mix" id="mix"></div>
       <p class="hint" style="margin-bottom:0" id="mixTotal"></p>
@@ -184,7 +192,7 @@ th { color: var(--muted); font-weight: 600; }
     var box = $("subjects"); box.innerHTML = "";
     subjects.forEach(function (s) {
       var b = document.createElement("button");
-      b.className = "subject"; b.innerHTML = "<b>" + esc(s.subject) + "</b><span>" + s.count + " questions</span>";
+      b.className = "subject"; b.innerHTML = "<b>" + esc(s.subject) + "</b><span>" + s.count + " questions" + (s.past ? " &middot; " + s.past + " from past papers" : "") + "</span>";
       b.onclick = function () { pick(s, b); };
       box.appendChild(b);
     });
@@ -208,9 +216,19 @@ th { color: var(--muted); font-weight: 600; }
     }).catch(function () { alert("Could not load " + s.subject + ". Please try again."); });
   }
   function chosen() { return Array.prototype.map.call($("chList").querySelectorAll("input:checked"), function (c) { return Number(c.value); }); }
-  function pool(L) { var ch = chosen(); return data.items.filter(function (i) { return i.L === L && ch.indexOf(i.c) >= 0; }); }
+  function pastOnly() { var r = document.querySelector("input[name=src]:checked"); return r && r.value === "past"; }
+  function pool(L) { var ch = chosen(), po = pastOnly(); return data.items.filter(function (i) { return i.L === L && ch.indexOf(i.c) >= 0 && (!po || i.p); }); }
+  function srcCounts() {
+    var ch = chosen(), all = data.items.filter(function (i) { return ch.indexOf(i.c) >= 0; });
+    var past = all.filter(function (i) { return i.p; }).length;
+    $("srcAllN").textContent = "(" + all.length + ")"; $("srcPastN").textContent = "(" + past + ")";
+    document.querySelector("input[name=src][value=past]").disabled = past === 0;
+    if (past === 0) document.querySelector("input[name=src][value=all]").checked = true;
+  }
+  document.querySelectorAll("input[name=src]").forEach(function (r) { r.onchange = drawMix; });
   var want = { 1: 5, 2: 5, 3: 5, 4: 3 };
   function drawMix() {
+    srcCounts();
     var box = $("mix"); box.innerHTML = "";
     LEVELS.forEach(function (lv) {
       var n = pool(lv.L).length;
@@ -261,7 +279,7 @@ th { color: var(--muted); font-weight: 600; }
     var qs = [], n = 0;
     LEVELS.forEach(function (lv) { choose(lv.L, want[lv.L]).forEach(function (it) { qs.push({ it: it, lv: lv, ans: "", no: ++n }); }); });
     var chs = chosen();
-    run = { subject: data.subject, qs: qs, started: new Date(),
+    run = { subject: data.subject, qs: qs, started: new Date(), past: pastOnly(),
             chapters: chs.length === Object.keys(data.chapters).length ? "All chapters" : chs.map(function (c) { return data.chapters[c]; }).join("; ") };
     markSeen(qs.map(function (q) { return q.it; }));
     drawPaper(); show("paper");
@@ -281,7 +299,8 @@ th { color: var(--muted); font-weight: 600; }
       marks += q.it.m;
       var d = document.createElement("div"); d.className = "q";
       d.innerHTML = "<div class='meta'>" + esc(run.subject) + " &middot; Ch " + q.it.c + " " + esc(data.chapters[q.it.c] || "") + "</div>" +
-        "<div class='qt'><span class='mk'>[" + q.it.m + "]</span><span class='no'>" + q.no + ".</span>" + esc(q.it.q) + "</div>";
+        "<div class='qt'><span class='mk'>[" + q.it.m + "]</span><span class='no'>" + q.no + ".</span>" + esc(q.it.q) + "</div>" +
+        (q.it.s ? "<div class='src" + (q.it.p ? " pp" : "") + "'>Source: " + esc(q.it.s) + "</div>" : "");
       var f;
       if (q.lv.L === 1) { f = document.createElement("input"); f.type = "text"; f.autocomplete = "off"; f.spellcheck = false; }
       else { f = document.createElement("textarea"); f.rows = q.lv.rows; f.spellcheck = false; }
@@ -309,6 +328,7 @@ th { color: var(--muted); font-weight: 600; }
     L.push("ICSE CLASS 10 — SHORT-ANSWER PRACTICE SHEET");
     L.push("Subject: " + run.subject);
     L.push("Chapters: " + run.chapters);
+    if (run.past) L.push("Questions from: past ICSE papers, specimen papers and CISCE practice questions only");
     L.push("Date: " + stamp(new Date()) + (who ? "    Student: " + who : ""));
     L.push("Questions: " + run.qs.length + "    Total marks: " + run.marks);
     L.push("");
@@ -323,6 +343,7 @@ th { color: var(--muted); font-weight: 600; }
       L.push("");
       L.push("Q" + q.no + ".  [" + q.it.m + " mark" + (q.it.m === 1 ? "" : "s") + "]  (Ch " + q.it.c + " " + (data.chapters[q.it.c] || "") + ")");
       L.push("Question: " + q.it.q);
+      if (q.it.s) L.push("Source: " + q.it.s);
       L.push("Student's answer: " + (q.ans.trim() ? q.ans.trim().replace(/\s*\n\s*/g, " ") : "[NO ANSWER GIVEN]"));
     });
     L.push("");
