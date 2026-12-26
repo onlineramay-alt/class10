@@ -26,14 +26,14 @@ window.SA_SUBJECTS=[
  {
   "subject": "Geography",
   "file": "geography.js",
-  "count": 326,
+  "count": 376,
   "by": {
-   "1": 48,
-   "2": 143,
-   "3": 120,
-   "4": 15
+   "1": 50,
+   "2": 159,
+   "3": 146,
+   "4": 21
   },
-  "past": 236
+  "past": 286
  },
  {
   "subject": "History & Civics",

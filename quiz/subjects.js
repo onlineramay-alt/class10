@@ -12,7 +12,7 @@ window.QUIZ_SUBJECTS=[
  {
   "subject": "Geography",
   "file": "geography.js",
-  "count": 920
+  "count": 928
  },
  {
   "subject": "History & Civics",
