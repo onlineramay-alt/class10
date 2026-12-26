@@ -27,7 +27,7 @@ window.QUIZ_SUBJECTS=[
  {
   "subject": "Physical Education",
   "file": "physical_education.js",
-  "count": 584
+  "count": 671
  },
  {
   "subject": "Physics",
