@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathematics — Common Mistakes</title><style>
+body { font-family: Aptos, 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px 80px; color: #1a1a1a; line-height: 1.6; background:#fff; }
+html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+h1 { font-size: 1.85rem; font-weight: 700; text-align: center; margin: 0 0 4px; }
+h2 { border-bottom: 2px solid #2c3e50; padding-bottom: 4px; margin-top: 40px; color: #2c3e50; font-size:1.3rem; font-weight:700; }
+h2 .num { color:#8a5a2b; font-weight:700; margin-right:6px; }
+.top-nav { font-size: 0.85rem; margin-bottom: 24px; }
+.top-nav a { color: #2c3e50; text-decoration: none; }
+.top-nav a:hover { text-decoration: underline; }
+.based { text-align:center; font-family:'Times New Roman', Times, Georgia, serif; font-style:italic; font-size:.85rem; color:#8B5A2B; margin:4px 0 14px; }
+.intro { text-align:center; color:#4b5a6b; margin:0 auto 18px; max-width:720px; }
+.box { border:1px solid #d8d4c8; border-radius:8px; padding:12px 18px; margin:16px 0; background:#fbfaf6; }
+.box h3 { margin:2px 0 8px; font-size:1.02rem; color:#2c3e50; }
+.box ul { margin:0; padding-left:20px; }
+.box li { margin:5px 0; }
+.hot b { color:#8a2b2b; }
+.toc { font-size:.9rem; columns:2; column-gap:24px; padding-left:20px; }
+.toc li { break-inside: avoid; }
+.toc a, .practise a, .cards a { color:#1F4E9E; text-decoration:none; }
+.toc a:hover, .practise a:hover, .cards a:hover { text-decoration:underline; }
+.item { border-left:4px solid #c0392b; background:#fff; padding:8px 14px; margin:12px 0; box-shadow:0 0 0 1px #eee inset; border-radius:0 6px 6px 0; }
+.item .trap { margin:0 0 6px; }
+.item .fix { margin:0; border-top:1px dashed #ddd; padding-top:6px; }
+.lbl { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:1px 7px; border-radius:10px; margin-right:6px; vertical-align:1px; }
+.lbl.x { background:#fdecea; color:#a93226; }
+.lbl.ok { background:#e8f5e9; color:#2e7d32; }
+.check { margin:14px 0 6px; }
+.check h3 { font-size:.98rem; color:#8a5a2b; margin:0 0 6px; }
+details { background:#f4f8ff; border:1px solid #d6e2f5; border-radius:6px; padding:8px 12px; margin:6px 0; }
+summary { cursor:pointer; }
+details .ans { margin:8px 0 2px; color:#2e7d32; }
+.practise { font-size:.92rem; margin:10px 0 0; color:#4b5a6b; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; margin-top:20px; }
+.card { border:1px solid #d8d4c8; border-radius:8px; padding:14px 16px; background:#fbfaf6; }
+.card h3 { margin:0 0 4px; font-size:1.08rem; }
+.card p { margin:0; font-size:.88rem; color:#4b5a6b; }
+.soon { color:#999; }
+footer { margin-top:56px; padding-top:18px; border-top:1px solid #d8d4c8; font-size:0.78rem; color:#4b5a6b; text-align:center; }
+@media (max-width: 600px) { html { font-size: 16px; } body { margin: 20px auto; padding: 0 16px 60px; } h1 { font-size: 1.5rem; } .toc { columns:1; } }
+</style></head><body><div class='top-nav'><a href='index.html'>&larr; Index</a> &nbsp;|&nbsp; <a href='mistakes.html'>All subjects</a></div>
+<h1>Mathematics &mdash; Common Mistakes</h1>
+<p class='based'>Based on: ICSE 2026 Mathematics paper — examiners' findings in CISCE's Analysis of Pupil Performance (November 2026), with its 2024–2026 trend table</p>
+<p class='intro'>Where Class 10 students actually lost marks in the 2026 Mathematics paper, and what to do instead. Most of these are not 'hard maths' — they are a misread word, a sign, a formula one step off, or rounding too early.</p>
+<div class='box hot'><h3>Topics that cost the most marks</h3><ul>
+<li><b>Geometry — circles, similarity, constructions</b> &mdash; Persistently weak: the wrong angle pair in the alternate segment theorem, area ratio vs side ratio, reasons left out, circumcircle drawn by bisecting angles. Many students skip these sub-parts altogether.</li>
+<li><b>Mensuration and trigonometry</b> &mdash; Exposed surfaces of combined solids missed, CSA vs TSA, identity slips, ratios inverted and tan values rounded too early.</li>
+<li><b>Statistics graphs</b> &mdash; Ogive plotted on lower boundaries, no kink, scale ignored, 'above' misread; mode confused with modal class.</li>
+<li><b>Commercial mathematics</b> &mdash; Nominal vs market value, return vs dividend; RD time not in months; GST bills with the discount taken on cost price.</li>
+<li><b>Matrices and progressions</b> &mdash; BA computed for AB, A² squared element by element; Tₙ = a + nd; A.P. formula used for a G.P.; the sign of (−2)ⁿ.</li>
+<li><b>Algebra</b> &mdash; Methods are known; marks go to sign errors, 3-significant-figure rounding, incomplete simplification and number-line conventions.</li>
+</ul></div>
+<div class='box'><h3>Exam habits that save marks in every chapter</h3><ul>
+<li>Read the key word before you start: 'above', 'greater', 'difference', 'investment', 'sons', 'correct to 3 significant figures'.</li>
+<li>Round only at the very end, and exactly as asked (nearest metre, 3 significant figures, nearest whole number). Use the full table value in between.</li>
+<li>Show working, including matrix brackets and rough work on the same page. A bare answer can get no marks.</li>
+<li>Geometry: give the reason (theorem or property) for every step, and name angles with three letters.</li>
+<li>Graphs: follow the scale given in the question, label the axes, and read values with guide lines.</li>
+<li>Put brackets around negative numbers when substituting: (−2)⁸ = +256, but −2⁸ = −256.</li>
+<li>Use mathematical tables for square roots and trigonometric values — no long division needed.</li>
+<li>Answer every sub-part; a wrong (a) carried into (b) can still earn method marks in (b).</li>
+</ul></div>
+<div class='box'><h3>Chapters</h3><ol class='toc'>
+<li value='1'><a href='#ch1'>Goods and Services Tax (GST)</a></li>
+<li value='2'><a href='#ch2'>Banking (Recurring Deposit Accounts)</a></li>
+<li value='3'><a href='#ch3'>Shares and Dividends</a></li>
+<li value='4'><a href='#ch4'>Linear Inequations</a></li>
+<li value='5'><a href='#ch5'>Quadratic Equations</a></li>
+<li value='6'><a href='#ch6'>Ratio and Proportion</a></li>
+<li value='7'><a href='#ch7'>Factorisation of Polynomials (Remainder and Factor Theorem)</a></li>
+<li value='8'><a href='#ch8'>Matrices</a></li>
+<li value='9'><a href='#ch9'>Arithmetic Progression</a></li>
+<li value='10'><a href='#ch10'>Geometric Progression</a></li>
+<li value='11'><a href='#ch11'>Reflection</a></li>
+<li value='12'><a href='#ch12'>Section Formula</a></li>
+<li value='13'><a href='#ch13'>Equation of a Straight Line</a></li>
+<li value='14'><a href='#ch14'>Similarity</a></li>
+<li value='15'><a href='#ch15'>Loci</a></li>
+<li value='16'><a href='#ch16'>Circles</a></li>
+<li value='17'><a href='#ch17'>Constructions</a></li>
+<li value='18'><a href='#ch18'>Cylinder, Cone and Sphere</a></li>
+<li value='19'><a href='#ch19'>Trigonometrical Identities</a></li>
+<li value='20'><a href='#ch20'>Heights and Distances</a></li>
+<li value='21'><a href='#ch21'>Measures of Central Tendency</a></li>
+<li value='22'><a href='#ch22'>Graphical Representation (Histogram and Ogive)</a></li>
+<li value='23'><a href='#ch23'>Probability</a></li>
+</ol></div>
+<h2 id='ch1'><span class='num'>1.</span>Goods and Services Tax (GST)</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Taking the discount on the cost price when the marked price is given.</p><p class='fix'><span class='lbl ok'>Do this</span>Discount is always on the marked price. Selling price = marked price − discount. GST is then charged on this discounted selling price.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Taking CGST as the total GST, or answering from a remembered rate.</p><p class='fix'><span class='lbl ok'>Do this</span>Under intra-state sale, CGST = SGST = half of the GST rate each. Inter-state: IGST = full GST rate. Always calculate from the rate in the question.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Marked price ₹24,000, discount 10%, GST 18%. What does the customer pay?</summary><p class='ans'>Discounted price = ₹21,600; GST = 18% of 21,600 = ₹3,888; total = ₹25,488.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_01_Goods_and_Services_Tax_(GST)_QuestionBank.html'>Questions</a> &middot; <a href='math_01_Goods_and_Services_Tax_(GST)_QA.html'>Q &amp; A</a> &middot; <a href='math_01_Goods_and_Services_Tax_(GST)_AnswerBook.html'>Answers</a></p>
+<h2 id='ch2'><span class='num'>2.</span>Banking (Recurring Deposit Accounts)</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Using 2 years for time and the yearly rate as it is in the RD interest formula.</p><p class='fix'><span class='lbl ok'>Do this</span>I = P × n(n + 1)/(2 × 12) × r/100, with n in months. The 12 in the formula converts the yearly rate to months — don't divide twice.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Confusing the money deposited with the money on which interest is calculated, or finding interest when 'investment' is asked.</p><p class='fix'><span class='lbl ok'>Do this</span>Total money deposited = P × n. Maturity value = P × n + I. Read which one is asked.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>₹300 a month for 24 months at 8% p.a. Find the interest.</summary><p class='ans'>I = 300 × (24 × 25)/(2 × 12) × 8/100 = 300 × 25 × 0.08 = ₹600.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_02_Banking_(Recurring_Deposit_Accounts)_QuestionBank.html'>Questions</a> &middot; <a href='math_02_Banking_(Recurring_Deposit_Accounts)_QA.html'>Q &amp; A</a> &middot; <a href='math_02_Banking_(Recurring_Deposit_Accounts)_AnswerBook.html'>Answers</a></p>
+<h2 id='ch3'><span class='num'>3.</span>Shares and Dividends</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Finding the dividend on the market value, or confusing dividend % with return %.</p><p class='fix'><span class='lbl ok'>Do this</span>Dividend = number of shares × nominal value × dividend %. Investment = number of shares × market value. Return % = dividend ÷ investment × 100.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Using the nominal value to find the investment.</p><p class='fix'><span class='lbl ok'>Do this</span>You pay the market value: 120 shares at ₹125 (MV) cost ₹15,000, not 120 × ₹100.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>₹20 shares paying 9% dividend are bought at ₹15. Find the return %.</summary><p class='ans'>Dividend per share = 9% of 20 = ₹1.80; return = 1.80/15 × 100 = 12%.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_03_Shares_and_Dividends_QuestionBank.html'>Questions</a> &middot; <a href='math_03_Shares_and_Dividends_QA.html'>Q &amp; A</a> &middot; <a href='math_03_Shares_and_Dividends_AnswerBook.html'>Answers</a></p>
+<h2 id='ch4'><span class='num'>4.</span>Linear Inequations</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Dropping the LCM or making sign errors when simplifying an inequation with fractions; not reversing the sign when multiplying by a negative.</p><p class='fix'><span class='lbl ok'>Do this</span>Multiply every term by the LCM first. When you multiply or divide both sides by a negative number, reverse the inequality sign.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Writing the solution set in roster form when x ∈ R, or showing it with dots.</p><p class='fix'><span class='lbl ok'>Do this</span>x ∈ R: use set-builder form, {x : −2 ≤ x &lt; 3, x ∈ R}, and shade the number line, with a filled dot for an included end and an open dot for an excluded one. Roster form and dots are for integers, whole or natural numbers.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Number line without arrows or extra marks.</p><p class='fix'><span class='lbl ok'>Do this</span>Arrows at both ends (the line is infinite), uniform divisions, at least one extra number on each side of the solution.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Solve −3 &lt; 2x − 1 ≤ 5, x ∈ Z.</summary><p class='ans'>−2 &lt; 2x ≤ 6 → −1 &lt; x ≤ 3 → {0, 1, 2, 3}.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_04_Linear_Inequations_QuestionBank.html'>Questions</a> &middot; <a href='math_04_Linear_Inequations_QA.html'>Q &amp; A</a> &middot; <a href='math_04_Linear_Inequations_AnswerBook.html'>Answers</a></p>
+<h2 id='ch5'><span class='num'>5.</span>Quadratic Equations</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Calling the roots 'real, distinct and rational' just because the discriminant is positive.</p><p class='fix'><span class='lbl ok'>Do this</span>D &gt; 0 and a perfect square → real, distinct, rational. D &gt; 0 and not a perfect square (e.g. 72) → real, distinct, irrational. D = 0 → real and equal. D &lt; 0 → no real roots.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Expanding (x − 2)² as x² − 4 or x² + 4, or taking a, b, c before simplifying.</p><p class='fix'><span class='lbl ok'>Do this</span>(x − 2)² = x² − 4x + 4. Bring the equation to ax² + bx + c = 0 first, then read a, b, c with their signs.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Confusing 'correct to 3 significant figures' with 'correct to 3 decimal places'.</p><p class='fix'><span class='lbl ok'>Do this</span>2.3456 → 2.35 (3 s.f.) but 2.346 (3 d.p.). Leading zeros don't count as significant: 0.1125 → 0.113 (3 s.f.).</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Word problems: taking 'difference is 5' as sum = 5, or guessing numbers instead of forming the equation.</p><p class='fix'><span class='lbl ok'>Do this</span>Let the numbers be x and x + 5, form the equation from the other condition, solve, and check both answers in the original statement.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Nature of the roots of x² − 6x + 9 = 0?</summary><p class='ans'>D = 36 − 36 = 0 → real and equal (x = 3).</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_05_Quadratic_Equations_QuestionBank.html'>Questions</a> &middot; <a href='math_05_Quadratic_Equations_QA.html'>Q &amp; A</a> &middot; <a href='math_05_Quadratic_Equations_AnswerBook.html'>Answers</a></p>
+<h2 id='ch6'><span class='num'>6.</span>Ratio and Proportion</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Cross-multiplying when the question says to use properties of proportion.</p><p class='fix'><span class='lbl ok'>Do this</span>Rewrite the given relation as a/b = c/d, then apply componendo and dividendo: (a + b)/(a − b) = (c + d)/(c − d). Use brackets to avoid sign errors.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>If (x + y)/(x − y) = 5/3, find x : y.</summary><p class='ans'>Componendo–dividendo: 2x/2y = 8/2 → x : y = 4 : 1.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_06_Ratio_and_Proportion_QuestionBank.html'>Questions</a> &middot; <a href='math_06_Ratio_and_Proportion_QA.html'>Q &amp; A</a> &middot; <a href='math_06_Ratio_and_Proportion_AnswerBook.html'>Answers</a> &middot; <a href='math_06_Ratio_and_Proportion_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch7'><span class='num'>7.</span>Factorisation of Polynomials (Remainder and Factor Theorem)</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Substituting x = 1 to test (x + 1), or getting signs wrong in the substitution.</p><p class='fix'><span class='lbl ok'>Do this</span>For (x − a), substitute x = a. So for (x + 1), use x = −1; for (x + 2), x = −2. Remainder = f(a); it is a factor only if f(a) = 0.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Finding the factors but not writing the polynomial as their product; dividing by a guessed factor that isn't one.</p><p class='fix'><span class='lbl ok'>Do this</span>Check a factor with f(a) = 0 before dividing. Finish with the product, e.g. (x − 2)(x + 3)(2x + 1).</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Find the remainder when x³ + 2x² − 3x + 2 is divided by (x + 2).</summary><p class='ans'>f(−2) = −8 + 8 + 6 + 2 = 8.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_07_Factorisation_of_Polynomials_(Remainder_and_Factor_Theorem)_QuestionBank.html'>Questions</a> &middot; <a href='math_07_Factorisation_of_Polynomials_(Remainder_and_Factor_Theorem)_QA.html'>Q &amp; A</a> &middot; <a href='math_07_Factorisation_of_Polynomials_(Remainder_and_Factor_Theorem)_AnswerBook.html'>Answers</a></p>
+<h2 id='ch8'><span class='num'>8.</span>Matrices</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Multiplying matrices without checking their orders.</p><p class='fix'><span class='lbl ok'>Do this</span>AB exists only if the number of columns of A = the number of rows of B. A (2 × 2) × B (1 × 2) is not possible. The product has order (rows of A) × (columns of B).</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Computing BA when AB is asked, or squaring each element for A².</p><p class='fix'><span class='lbl ok'>Do this</span>AB ≠ BA in general — follow the order given. A² = A × A, by row-into-column multiplication.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Writing equations straight away with no matrix product shown.</p><p class='fix'><span class='lbl ok'>Do this</span>Show the product matrix with brackets, then equate corresponding elements.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>A is 2 × 3 and B is 3 × 1. What is the order of AB? Does BA exist?</summary><p class='ans'>AB is 2 × 1. BA does not exist (B has 1 column, A has 2 rows).</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_08_Matrices_QuestionBank.html'>Questions</a> &middot; <a href='math_08_Matrices_QA.html'>Q &amp; A</a> &middot; <a href='math_08_Matrices_AnswerBook.html'>Answers</a> &middot; <a href='math_08_Matrices_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch9'><span class='num'>9.</span>Arithmetic Progression</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Using Tₙ = a + nd.</p><p class='fix'><span class='lbl ok'>Do this</span>Tₙ = a + (n − 1)d and Sₙ = n/2 [2a + (n − 1)d] = n/2 (a + l).</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>The 3rd term of an A.P. is 7 and the 7th is 19. Find a and d.</summary><p class='ans'>a + 2d = 7, a + 6d = 19 → d = 3, a = 1.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_09_Arithmetic_Progression_QuestionBank.html'>Questions</a> &middot; <a href='math_09_Arithmetic_Progression_QA.html'>Q &amp; A</a> &middot; <a href='math_09_Arithmetic_Progression_AnswerBook.html'>Answers</a> &middot; <a href='math_09_Arithmetic_Progression_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch10'><span class='num'>10.</span>Geometric Progression</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Using the A.P. formula (a + 3d = 16) for terms of a G.P.</p><p class='fix'><span class='lbl ok'>Do this</span>Check the pattern first. G.P.: Tₙ = arⁿ⁻¹, so T₄ = ar³ = 16 and T₇ = ar⁶ = 128 → r³ = 8 → r = 2 (a real cube root has one value, not ±2).</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Writing (−2)⁸ as −2⁸, or missing that r is negative.</p><p class='fix'><span class='lbl ok'>Do this</span>r = (second term) ÷ (first term), with sign. An even power of a negative number is positive: (−2)⁸ = 256.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Find the 6th term of 3, −6, 12, …</summary><p class='ans'>r = −2; T₆ = 3 × (−2)⁵ = −96.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_10_Geometric_Progression_QuestionBank.html'>Questions</a> &middot; <a href='math_10_Geometric_Progression_QA.html'>Q &amp; A</a> &middot; <a href='math_10_Geometric_Progression_AnswerBook.html'>Answers</a> &middot; <a href='math_10_Geometric_Progression_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch11'><span class='num'>11.</span>Reflection</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Ignoring the scale given, swapping axes, or not joining the points to complete the figure.</p><p class='fix'><span class='lbl ok'>Do this</span>Use the given scale, label x, x′, y, y′ correctly, plot and label every point, join them, and name the figure (e.g. parallelogram OABC).</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Reflecting in the wrong line.</p><p class='fix'><span class='lbl ok'>Do this</span>In the x-axis: (x, y) → (x, −y). In the y-axis: (x, y) → (−x, y). In the origin: (x, y) → (−x, −y).</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Reflect (3, −4) in the origin.</summary><p class='ans'>(−3, 4).</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_11_Reflection_QuestionBank.html'>Questions</a> &middot; <a href='math_11_Reflection_QA.html'>Q &amp; A</a> &middot; <a href='math_11_Reflection_AnswerBook.html'>Answers</a> &middot; <a href='math_11_Reflection_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch12'><span class='num'>12.</span>Section Formula</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Taking x = 0 for a point on the x-axis.</p><p class='fix'><span class='lbl ok'>Do this</span>A point on the x-axis has y = 0: (x, 0). A point on the y-axis has x = 0: (0, y).</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Using the section formula in the wrong order, or reversing a subtraction (50 − 2 instead of 2 − 50).</p><p class='fix'><span class='lbl ok'>Do this</span>P = ((m₁x₂ + m₂x₁)/(m₁ + m₂), (m₁y₂ + m₂y₁)/(m₁ + m₂)) for ratio m₁ : m₂. Keep the order of terms and signs.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Confusing the centroid with the circumcentre.</p><p class='fix'><span class='lbl ok'>Do this</span>Centroid = ((x₁ + x₂ + x₃)/3, (y₁ + y₂ + y₃)/3). In a right-angled triangle the circumcentre is the mid-point of the hypotenuse (equidistant from all three vertices).</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>In what ratio does the x-axis divide the join of (2, −3) and (5, 6)?</summary><p class='ans'>Set the y-coordinate to 0: (6m₁ − 3m₂)/(m₁ + m₂) = 0 → m₁ : m₂ = 1 : 2.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_12_Section_Formula_QuestionBank.html'>Questions</a> &middot; <a href='math_12_Section_Formula_QA.html'>Q &amp; A</a> &middot; <a href='math_12_Section_Formula_AnswerBook.html'>Answers</a> &middot; <a href='math_12_Section_Formula_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch13'><span class='num'>13.</span>Equation of a Straight Line</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Writing x = 6 for a line parallel to the x-axis with y-intercept 6.</p><p class='fix'><span class='lbl ok'>Do this</span>Parallel to the x-axis: y = k (here y = 6). Parallel to the y-axis: x = k.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Reading coordinates off a graph in the wrong order, e.g. (2, 6) for C(6, 2).</p><p class='fix'><span class='lbl ok'>Do this</span>Always (x, y). One wrong point spoils the mid-point, slope and equation that follow.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Leaving the final equation with fractions.</p><p class='fix'><span class='lbl ok'>Do this</span>Multiply through to integer coefficients: y = (2/3)x + 1 → 2x − 3y + 3 = 0. Parallel lines: equal slopes; perpendicular: m₁m₂ = −1.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Slope of a line perpendicular to 2x − 3y + 5 = 0?</summary><p class='ans'>Given slope = 2/3, so perpendicular slope = −3/2.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_13_Equation_of_a_Straight_Line_QuestionBank.html'>Questions</a> &middot; <a href='math_13_Equation_of_a_Straight_Line_QA.html'>Q &amp; A</a> &middot; <a href='math_13_Equation_of_a_Straight_Line_AnswerBook.html'>Answers</a> &middot; <a href='math_13_Equation_of_a_Straight_Line_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch14'><span class='num'>14.</span>Similarity</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Naming angles with one letter (∠D = ∠B) where several angles meet at that point.</p><p class='fix'><span class='lbl ok'>Do this</span>Use three letters: ∠ADE = ∠ABC (corresponding angles). Write the similar triangles with the vertices in matching order.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Using the side ratio for areas (answering 40 instead of 100).</p><p class='fix'><span class='lbl ok'>Do this</span>Area ratio = (side ratio)². Volume ratio of similar solids = (side ratio)³.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Writing DE/BC = 2/5 when the question asks for DE : BC.</p><p class='fix'><span class='lbl ok'>Do this</span>Give the answer in exactly the form asked: DE : BC = 2 : 5.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Two similar triangles have sides in the ratio 2 : 5. The smaller has area 16 cm². Find the larger.</summary><p class='ans'>16 × (5/2)² = 100 cm².</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_14_Similarity_QuestionBank.html'>Questions</a> &middot; <a href='math_14_Similarity_QA.html'>Q &amp; A</a> &middot; <a href='math_14_Similarity_AnswerBook.html'>Answers</a></p>
+<h2 id='ch15'><span class='num'>15.</span>Loci</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Mixing up which locus gives the circumcentre and which gives the incentre.</p><p class='fix'><span class='lbl ok'>Do this</span>Points equidistant from two points lie on the perpendicular bisector of the join → perpendicular bisectors of the sides meet at the circumcentre. Points equidistant from two lines lie on the angle bisector → angle bisectors meet at the incentre.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>The locus of points equidistant from the arms of an angle is…?</summary><p class='ans'>The bisector of that angle.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_15_Loci_QuestionBank.html'>Questions</a> &middot; <a href='math_15_Loci_QA.html'>Q &amp; A</a> &middot; <a href='math_15_Loci_AnswerBook.html'>Answers</a></p>
+<h2 id='ch16'><span class='num'>16.</span>Circles</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Using the wrong angle pair in the alternate segment theorem, or assuming a triangle is isosceles.</p><p class='fix'><span class='lbl ok'>Do this</span>The angle between a tangent and a chord equals the angle in the ALTERNATE segment (on the other side of the chord). Assume equal sides only when the figure gives them.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Missing the right angles: tangent ⟂ radius, angle in a semicircle = 90°.</p><p class='fix'><span class='lbl ok'>Do this</span>Mark these first on the figure; they unlock most circle questions.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Treating a quadrilateral with the centre as a vertex (e.g. OADC) as cyclic; halving instead of doubling.</p><p class='fix'><span class='lbl ok'>Do this</span>Cyclic only if all four vertices are on the circle; then opposite angles sum to 180°. Angle at the centre = 2 × angle at the circumference on the same arc.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Not writing reasons.</p><p class='fix'><span class='lbl ok'>Do this</span>Write the property next to each step (e.g. 'angles in the same segment').</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>In a cyclic quadrilateral ABCD, ∠A = 70°. Find ∠C.</summary><p class='ans'>110° (opposite angles of a cyclic quadrilateral are supplementary).</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_16_Circles_QuestionBank.html'>Questions</a> &middot; <a href='math_16_Circles_QA.html'>Q &amp; A</a> &middot; <a href='math_16_Circles_AnswerBook.html'>Answers</a> &middot; <a href='math_16_Circles_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch17'><span class='num'>17.</span>Constructions</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Bisecting the angles to draw a circumcircle.</p><p class='fix'><span class='lbl ok'>Do this</span>Circumcircle: bisect two SIDES; their perpendicular bisectors meet at the circumcentre. Incircle: bisect the angles.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Not joining all points, or naming the final figure wrongly (rhombus, trapezium).</p><p class='fix'><span class='lbl ok'>Do this</span>Use ruler and compass, keep the construction arcs, complete the figure, and name it (e.g. cyclic quadrilateral ABCD).</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Where does the circumcentre of an obtuse-angled triangle lie?</summary><p class='ans'>Outside the triangle.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_17_Constructions_QuestionBank.html'>Questions</a> &middot; <a href='math_17_Constructions_QA.html'>Q &amp; A</a> &middot; <a href='math_17_Constructions_AnswerBook.html'>Answers</a></p>
+<h2 id='ch18'><span class='num'>18.</span>Cylinder, Cone and Sphere</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Adding every part's volume without reading what the container holds.</p><p class='fix'><span class='lbl ok'>Do this</span>Work out what is actually filled. e.g. medicine in a cylinder with a hemispherical bottom pushed in = cylinder − hemisphere; the conical cap holds no medicine.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Assuming equal surface areas mean equal radii, or using the wrong formula for a hemisphere.</p><p class='fix'><span class='lbl ok'>Do this</span>Sphere: SA 4πr², V (4/3)πr³. Hemisphere: CSA 2πr², TSA 3πr², V (2/3)πr³. Equal SA of a sphere (R) and a hemisphere (r): 4πR² = 3πr² → R : r = √3 : 2.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Treating a sphere as a circle, or adding hidden surfaces in a combined solid.</p><p class='fix'><span class='lbl ok'>Do this</span>For a combined solid, add only the exposed curved surfaces; leave out the faces that are joined.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Forgetting to round as asked.</p><p class='fix'><span class='lbl ok'>Do this</span>Finish with the rounding the question asks for (e.g. nearest whole number).</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Volume of a cone of radius 3.5 cm and height 6 cm (π = 22/7)?</summary><p class='ans'>(1/3) × 22/7 × 3.5 × 3.5 × 6 = 77 cm³.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_18_Cylinder,_Cone_and_Sphere_QuestionBank.html'>Questions</a> &middot; <a href='math_18_Cylinder,_Cone_and_Sphere_QA.html'>Q &amp; A</a> &middot; <a href='math_18_Cylinder,_Cone_and_Sphere_AnswerBook.html'>Answers</a></p>
+<h2 id='ch19'><span class='num'>19.</span>Trigonometrical Identities</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Using sin²θ − cos²θ = 1, or slipping while taking the LCM.</p><p class='fix'><span class='lbl ok'>Do this</span>sin²θ + cos²θ = 1; sec²θ − tan²θ = 1; cosec²θ − cot²θ = 1. Work on one side only, and check each step.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Simplify (1 − cos²θ)(1 + cot²θ).</summary><p class='ans'>sin²θ × cosec²θ = 1.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_19_Trigonometrical_Identities_QuestionBank.html'>Questions</a> &middot; <a href='math_19_Trigonometrical_Identities_QA.html'>Q &amp; A</a> &middot; <a href='math_19_Trigonometrical_Identities_AnswerBook.html'>Answers</a> &middot; <a href='math_19_Trigonometrical_Identities_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch20'><span class='num'>20.</span>Heights and Distances</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Picking sin or cos where the height and the horizontal distance are involved, or inverting the ratio.</p><p class='fix'><span class='lbl ok'>Do this</span>Height and horizontal distance → tan θ = opposite/adjacent. Draw the figure and mark the angle before writing the ratio.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Rounding tan 31° to 0.60 halfway through.</p><p class='fix'><span class='lbl ok'>Do this</span>Use the full table value (0.6009) and round only the final answer — to the nearest metre if asked.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>From 50 m away, the angle of elevation of a tower's top is 45°. Height?</summary><p class='ans'>tan 45° = h/50 → h = 50 m.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_20_Heights_and_Distances_QuestionBank.html'>Questions</a> &middot; <a href='math_20_Heights_and_Distances_QA.html'>Q &amp; A</a> &middot; <a href='math_20_Heights_and_Distances_AnswerBook.html'>Answers</a> &middot; <a href='math_20_Heights_and_Distances_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch21'><span class='num'>21.</span>Measures of Central Tendency</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Ignoring the method asked (step deviation, or a given assumed mean).</p><p class='fix'><span class='lbl ok'>Do this</span>Use exactly the method and assumed mean the question names.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Writing the modal class when the mode is asked.</p><p class='fix'><span class='lbl ok'>Do this</span>Modal class = the interval with the highest frequency (e.g. 130–140); the mode is the value read from the histogram (e.g. 137 cm).</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Find the median of 3, 7, 1, 9, 5, 11.</summary><p class='ans'>Arrange: 1, 3, 5, 7, 9, 11 → median = (5 + 7)/2 = 6.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_21_Measures_of_Central_Tendency_QuestionBank.html'>Questions</a> &middot; <a href='math_21_Measures_of_Central_Tendency_QA.html'>Q &amp; A</a> &middot; <a href='math_21_Measures_of_Central_Tendency_AnswerBook.html'>Answers</a></p>
+<h2 id='ch22'><span class='num'>22.</span>Graphical Representation (Histogram and Ogive)</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Plotting the ogive against lower boundaries, joining points with a ruler, no kink.</p><p class='fix'><span class='lbl ok'>Do this</span>Plot cumulative frequency against UPPER class boundaries, join with a smooth freehand curve, and show a kink on the axis if it does not start at 0. Make the c.f. table first.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Reading 'above' as 'below'.</p><p class='fix'><span class='lbl ok'>Do this</span>'Above x' = total − c.f. at x. For 'the top 20%', go from c.f. = 80% of the total, not from 20%.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Redrawing a given graph, or counting only one class for 'above 150 cm'.</p><p class='fix'><span class='lbl ok'>Do this</span>Read straight from the graph given. 'Above 150 cm' means every class from 150 upward.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>In an ogive of 80 students, how do you read the median?</summary><p class='ans'>From c.f. = 40 on the y-axis, draw a guide line across to the curve and down to the x-axis.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_22_Graphical_Representation_(Histogram_and_Ogive)_QuestionBank.html'>Questions</a> &middot; <a href='math_22_Graphical_Representation_(Histogram_and_Ogive)_QA.html'>Q &amp; A</a> &middot; <a href='math_22_Graphical_Representation_(Histogram_and_Ogive)_AnswerBook.html'>Answers</a> &middot; <a href='math_22_Graphical_Representation_(Histogram_and_Ogive)_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch23'><span class='num'>23.</span>Probability</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Not spotting that a table question is about probability, or using the wrong favourable or total count.</p><p class='fix'><span class='lbl ok'>Do this</span>P = favourable ÷ total. 'No boy' in a two-child family = both girls. 'At least one girl' = one or two girls. Don't add the '0 girls' row.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Leaving answers unreduced, or forgetting that 1 is not prime and a die shows only 1–6.</p><p class='fix'><span class='lbl ok'>Do this</span>Give the fraction in its simplest form. P(number greater than 6 on a die) = 0.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>A die is thrown. P(prime number)?</summary><p class='ans'>Primes: 2, 3, 5 → 3/6 = 1/2.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='math_23_Probability_QuestionBank.html'>Questions</a> &middot; <a href='math_23_Probability_QA.html'>Q &amp; A</a> &middot; <a href='math_23_Probability_AnswerBook.html'>Answers</a> &middot; <a href='math_23_Probability_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<p class='practise' style='margin-top:30px'><b>More practice:</b> <a href='quiz.html'>Multiple-choice quiz</a> &middot; <a href='shortanswer.html'>Short-answer practice</a></p><footer>ICSE Class 10 Question Bank &middot; Common Mistakes &middot; based on the examiners' published findings, written in our own words for students.</footer></body></html>

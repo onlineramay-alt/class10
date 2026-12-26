@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Physics — Common Mistakes</title><style>
+body { font-family: Aptos, 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 24px 80px; color: #1a1a1a; line-height: 1.6; background:#fff; }
+html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+h1 { font-size: 1.85rem; font-weight: 700; text-align: center; margin: 0 0 4px; }
+h2 { border-bottom: 2px solid #2c3e50; padding-bottom: 4px; margin-top: 40px; color: #2c3e50; font-size:1.3rem; font-weight:700; }
+h2 .num { color:#8a5a2b; font-weight:700; margin-right:6px; }
+.top-nav { font-size: 0.85rem; margin-bottom: 24px; }
+.top-nav a { color: #2c3e50; text-decoration: none; }
+.top-nav a:hover { text-decoration: underline; }
+.based { text-align:center; font-family:'Times New Roman', Times, Georgia, serif; font-style:italic; font-size:.85rem; color:#8B5A2B; margin:4px 0 14px; }
+.intro { text-align:center; color:#4b5a6b; margin:0 auto 18px; max-width:720px; }
+.box { border:1px solid #d8d4c8; border-radius:8px; padding:12px 18px; margin:16px 0; background:#fbfaf6; }
+.box h3 { margin:2px 0 8px; font-size:1.02rem; color:#2c3e50; }
+.box ul { margin:0; padding-left:20px; }
+.box li { margin:5px 0; }
+.hot b { color:#8a2b2b; }
+.toc { font-size:.9rem; columns:2; column-gap:24px; padding-left:20px; }
+.toc li { break-inside: avoid; }
+.toc a, .practise a, .cards a { color:#1F4E9E; text-decoration:none; }
+.toc a:hover, .practise a:hover, .cards a:hover { text-decoration:underline; }
+.item { border-left:4px solid #c0392b; background:#fff; padding:8px 14px; margin:12px 0; box-shadow:0 0 0 1px #eee inset; border-radius:0 6px 6px 0; }
+.item .trap { margin:0 0 6px; }
+.item .fix { margin:0; border-top:1px dashed #ddd; padding-top:6px; }
+.lbl { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:1px 7px; border-radius:10px; margin-right:6px; vertical-align:1px; }
+.lbl.x { background:#fdecea; color:#a93226; }
+.lbl.ok { background:#e8f5e9; color:#2e7d32; }
+.check { margin:14px 0 6px; }
+.check h3 { font-size:.98rem; color:#8a5a2b; margin:0 0 6px; }
+details { background:#f4f8ff; border:1px solid #d6e2f5; border-radius:6px; padding:8px 12px; margin:6px 0; }
+summary { cursor:pointer; }
+details .ans { margin:8px 0 2px; color:#2e7d32; }
+.practise { font-size:.92rem; margin:10px 0 0; color:#4b5a6b; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; margin-top:20px; }
+.card { border:1px solid #d8d4c8; border-radius:8px; padding:14px 16px; background:#fbfaf6; }
+.card h3 { margin:0 0 4px; font-size:1.08rem; }
+.card p { margin:0; font-size:.88rem; color:#4b5a6b; }
+.soon { color:#999; }
+footer { margin-top:56px; padding-top:18px; border-top:1px solid #d8d4c8; font-size:0.78rem; color:#4b5a6b; text-align:center; }
+@media (max-width: 600px) { html { font-size: 16px; } body { margin: 20px auto; padding: 0 16px 60px; } h1 { font-size: 1.5rem; } .toc { columns:1; } }
+</style></head><body><div class='top-nav'><a href='index.html'>&larr; Index</a> &nbsp;|&nbsp; <a href='mistakes.html'>All subjects</a></div>
+<h1>Physics &mdash; Common Mistakes</h1>
+<p class='based'>Based on: ICSE 2026 Physics paper — examiners' findings in CISCE's Analysis of Pupil Performance (November 2026), with its 2024–2026 trend table</p>
+<p class='intro'>Where Class 10 students actually lost marks in the 2026 Physics paper, and the habit or idea that fixes each one. Read the trap, read the fix, then try the quick check and the chapter questions.</p>
+<div class='box hot'><h3>Topics that cost the most marks</h3><ul>
+<li><b>Light — refraction, lenses, prism, total internal reflection</b> &mdash; The weakest topic three years running. Routine lens numericals are fine; prism ray paths, total internal reflection and graph or diagram questions are where marks go.</li>
+<li><b>Calorimetry</b> &mdash; Routine numericals have improved, but heat capacity vs specific heat capacity vs latent heat, and reading heating/cooling graphs, are still mixed up.</li>
+<li><b>Current electricity</b> &mdash; Colour codes, fuses and energy bills are secure. Circuits drawn in an unusual layout, and e.m.f. vs terminal voltage, are not.</li>
+<li><b>Moments, centre of gravity, pulleys</b> &mdash; Lever classes are fine; centre of gravity, the conditions for equilibrium and the V.R. of a block and tackle keep going wrong.</li>
+<li><b>Sound</b> &mdash; Recall of the EM spectrum is strong, but resonance, frequency relations and echo problems in unfamiliar settings remain weak.</li>
+<li><b>Electromagnetism and radioactivity</b> &mdash; Improving, but direction rules, Lenz's law and balancing decay equations still cost marks.</li>
+</ul></div>
+<div class='box'><h3>Exam habits that save marks in every chapter</h3><ul>
+<li>Underline the condition words before you start: 'no loss of energy', 'loss in P.E.', 'minimum time', 'ideal machine', 'switch open'. Most wrong answers in 2026 came from skipping one of them.</li>
+<li>Write the unit with every final answer, convert g → kg, W → kW and Wh → kWh before substituting, and give the answer as a decimal, not a fraction.</li>
+<li>A ratio must be in its lowest terms, with the order stated (e.g. E₁ : E₂ = 2 : 1).</li>
+<li>If the question says 'True or False', write True or False first, then justify. A justification alone gets nothing.</li>
+<li>Definitions need their key words (e.g. 'constant amplitude', 'no external force', 'per unit mass'). A vague version in your own words loses the mark.</li>
+<li>In ray diagrams: arrows on every ray, mark the angle of incidence, and draw the normal at each surface.</li>
+<li>When a question asks for magnitude and direction, give both, separately.</li>
+<li>Don't assume what is not stated — a 'glass block' may not have parallel faces, a liquid in a graph may not be water.</li>
+</ul></div>
+<div class='box'><h3>Chapters</h3><ol class='toc'>
+<li value='1'><a href='#ch1'>Force</a></li>
+<li value='2'><a href='#ch2'>Work, Energy and Power</a></li>
+<li value='3'><a href='#ch3'>Machines</a></li>
+<li value='4'><a href='#ch4'>Refraction of Light at Plane Surfaces</a></li>
+<li value='5'><a href='#ch5'>Refraction of Light through a Lens</a></li>
+<li value='6'><a href='#ch6'>Spectrum</a></li>
+<li value='7'><a href='#ch7'>Sound</a></li>
+<li value='8'><a href='#ch8'>Current Electricity</a></li>
+<li value='9'><a href='#ch9'>Household Circuits</a></li>
+<li value='10'><a href='#ch10'>Electromagnetism</a></li>
+<li value='11'><a href='#ch11'>Calorimetry</a></li>
+<li value='12'><a href='#ch12'>Radioactivity</a></li>
+</ol></div>
+<h2 id='ch1'><span class='num'>1.</span>Force</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Treating 'dynamic equilibrium' as 'velocity is zero' or 'kinetic energy is zero', and mixing up moment with momentum.</p><p class='fix'><span class='lbl ok'>Do this</span>Equilibrium means the resultant force is zero AND the resultant moment is zero. A body in dynamic equilibrium is moving (uniform velocity or uniform rotation) — it is not at rest. Moment = force × perpendicular distance (turning effect); momentum = mass × velocity.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Giving 'mass' or 'size' as factors that decide the position of the centre of gravity.</p><p class='fix'><span class='lbl ok'>Do this</span>Only the distribution of mass decides it. Shape matters because changing the shape changes how the mass is distributed. Doubling the total mass of a uniform rod does not move its C.G.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Deciding whether a wheel or lever is balanced by looking at the forces alone.</p><p class='fix'><span class='lbl ok'>Do this</span>Compare moments: each force × its perpendicular distance from the pivot to the line of action. Read the distances from the diagram; never assume the arms are equal.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Answering 'clockwise moment' when the question asks which force produces it.</p><p class='fix'><span class='lbl ok'>Do this</span>Answer exactly what is asked: name the force (e.g. F₁).</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Not knowing which force provides the centripetal force in a given example.</p><p class='fix'><span class='lbl ok'>Do this</span>Name it for the situation: friction between tyres and road (car turning — friction acts towards the centre), tension (stone on a string), gravity (satellite).</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>A fan rotating at a steady speed — is it in equilibrium? Which kind?</summary><p class='ans'>Yes — dynamic equilibrium: resultant force and resultant moment are both zero, but it is moving.</p></details>
+<details><summary>Clay is stuck to one end of a metre rule. Has its C.G. moved? Why?</summary><p class='ans'>Yes, towards the clay — the distribution of mass has changed.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='phy_01_Force_QuestionBank.html'>Questions</a> &middot; <a href='phy_01_Force_QA.html'>Q &amp; A</a> &middot; <a href='phy_01_Force_AnswerBook.html'>Answers</a> &middot; <a href='phy_01_Force_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch2'><span class='num'>2.</span>Work, Energy and Power</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>With 'no loss of energy', saying the kinetic energy (or the potential energy) stays constant as a ball rolls over hills.</p><p class='fix'><span class='lbl ok'>Do this</span>With no loss, the TOTAL mechanical energy (P.E. + K.E.) stays constant. K.E. and P.E. keep changing into each other.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Giving the final potential energy when asked for the LOSS in potential energy.</p><p class='fix'><span class='lbl ok'>Do this</span>Loss = initial P.E. − final P.E. = mg(h₁ − h₂). 'Loss', 'gain' and 'change' always mean a difference.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Using the principle of conservation of energy in a numerical without stating it, using the wrong height, or forgetting to convert grams to kilograms.</p><p class='fix'><span class='lbl ok'>Do this</span>Write 'By conservation of energy, loss in P.E. = gain in K.E.' as a line of working. Take the full height actually fallen, and convert mass to kg before substituting.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Writing N m or joule when asked for the energy unit used for atomic particles.</p><p class='fix'><span class='lbl ok'>Do this</span>The electron volt (eV): 1 eV = 1.6 × 10⁻¹⁹ J.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Thinking the centripetal force does work on a body moving in a circle.</p><p class='fix'><span class='lbl ok'>Do this</span>Work done = 0, because the force is always perpendicular to the displacement.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Getting the direction of an energy change wrong (e.g. 'chemical → light' for photosynthesis).</p><p class='fix'><span class='lbl ok'>Do this</span>'Photo' = light, so photosynthesis is light → chemical; a burning candle is chemical → heat and light.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>A 200 g ball falls from 45 m. Find its speed just before it hits the ground (g = 10 m s⁻²).</summary><p class='ans'>mgh = ½mv² → v = √(2gh) = √900 = 30 m s⁻¹ (mass cancels, but write it as 0.2 kg if you use it).</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='phy_02_Work,_Energy_and_Power_QuestionBank.html'>Questions</a> &middot; <a href='phy_02_Work,_Energy_and_Power_QA.html'>Q &amp; A</a> &middot; <a href='phy_02_Work,_Energy_and_Power_AnswerBook.html'>Answers</a> &middot; <a href='phy_02_Work,_Energy_and_Power_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch3'><span class='num'>3.</span>Machines</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Taking the V.R. of a block and tackle as the number of pulleys.</p><p class='fix'><span class='lbl ok'>Do this</span>V.R. = number of strands of string supporting the movable (lower) block. Check the direction of effort — if the free end comes off the movable block it adds a strand.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>In a single movable pulley, treating the load and the effort as moving the same distance.</p><p class='fix'><span class='lbl ok'>Do this</span>d_L = d_E / 2, so V.R. = 2. For a single fixed pulley, d_L = d_E and V.R. = 1. If the machine is ideal, M.A. = V.R. and efficiency = 1 (100%).</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Guessing which way of cutting (half vs whole potato) needs less effort instead of reasoning with the lever.</p><p class='fix'><span class='lbl ok'>Do this</span>Use load × load arm = effort × effort arm. Bringing the load nearer the fulcrum shortens the load arm, raises M.A. and reduces the effort. Show the reasoning, not just the choice.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Using an effort found in part (a) as the load in part (b), or ignoring 'ideal machine'.</p><p class='fix'><span class='lbl ok'>Do this</span>Re-read what each part gives you. 'Ideal' means no friction, no weight of moving parts: efficiency = 1.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Leaving a ratio as a fraction or in reverse order.</p><p class='fix'><span class='lbl ok'>Do this</span>Write both sides: E₁ : E₂ = 1 : 2, in lowest terms.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>A block and tackle has two pulleys in each block; the effort is applied downwards on the free end coming off the upper block. What is its V.R.?</summary><p class='ans'>4 — four strands support the lower (movable) block. The free end you pull is not one of them.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='phy_03_Machines_QuestionBank.html'>Questions</a> &middot; <a href='phy_03_Machines_QA.html'>Q &amp; A</a> &middot; <a href='phy_03_Machines_AnswerBook.html'>Answers</a> &middot; <a href='phy_03_Machines_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch4'><span class='num'>4.</span>Refraction of Light at Plane Surfaces</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Putting the angle given in the figure straight into Snell's law when that angle is measured from the surface.</p><p class='fix'><span class='lbl ok'>Do this</span>Angles of incidence and refraction are always measured from the NORMAL. If the figure gives the angle with the surface, use 90° − that angle.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Not knowing which way round the refractive index notation goes.</p><p class='fix'><span class='lbl ok'>Do this</span>ₐμ_b is the refractive index of medium b with respect to medium a = sin i (in a) / sin r (in b) = speed in a / speed in b.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Assuming every glass block has parallel faces and that the emergent ray must be parallel to the incident ray.</p><p class='fix'><span class='lbl ok'>Do this</span>Read the condition. If the angles of refraction at the two faces are different, the faces are not parallel. Use the principle of reversibility (ₐμ_g = 1 / ₘμ_a) to reason.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Saying the speed of light in a medium doubles or halves when the angle of incidence changes.</p><p class='fix'><span class='lbl ok'>Do this</span>The speed of light in a medium depends only on the medium (and the colour), not on the angle at which the light enters.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Prism ray diagrams: drawing the ray parallel to the base after total internal reflection, bending the emergent ray towards the normal, no arrows, no angle marked.</p><p class='fix'><span class='lbl ok'>Do this</span>Practise standard prisms (30°–60°–90°, 45°–45°–90°). Check: is the angle at the face greater than the critical angle (≈42° for glass)? A ray going glass → air bends away from the normal. Mark arrows and angles.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Forgetting the condition for minimum deviation in a prism.</p><p class='fix'><span class='lbl ok'>Do this</span>At minimum deviation, i = e and the ray inside the prism is parallel to the base (symmetric path).</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>A ray strikes a glass surface making 30° with the surface. What is the angle of incidence?</summary><p class='ans'>60° (measured from the normal).</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='phy_04_Refraction_of_Light_at_Plane_Surfaces_QuestionBank.html'>Questions</a> &middot; <a href='phy_04_Refraction_of_Light_at_Plane_Surfaces_QA.html'>Q &amp; A</a> &middot; <a href='phy_04_Refraction_of_Light_at_Plane_Surfaces_AnswerBook.html'>Answers</a> &middot; <a href='phy_04_Refraction_of_Light_at_Plane_Surfaces_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch5'><span class='num'>5.</span>Refraction of Light through a Lens</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Calling the lens concave from a u–v graph because the type is not stated.</p><p class='fix'><span class='lbl ok'>Do this</span>Look at the signs: u negative with v positive (a real image on the other side) means a convex lens. A concave lens always gives a virtual image on the same side.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Not knowing the magnification when the object is between F and 2F of a convex lens.</p><p class='fix'><span class='lbl ok'>Do this</span>The image is beyond 2F, real, inverted and magnified, so m &gt; 1 (numerically).</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Reading 'the object is moved 12 cm closer' as u = 12 cm.</p><p class='fix'><span class='lbl ok'>Do this</span>Find the original position first (e.g. at 2F = 2f), then the new u = 2f − 12 cm. Track the shift step by step before using the lens formula.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>An object at 2F of a convex lens of focal length 20 cm is moved 12 cm closer. Where is it now and what is the image like?</summary><p class='ans'>u = 40 − 12 = 28 cm (between F and 2F): image beyond 2F, real, inverted, magnified.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='phy_05_Refraction_through_a_Lens_QuestionBank.html'>Questions</a> &middot; <a href='phy_05_Refraction_through_a_Lens_QA.html'>Q &amp; A</a> &middot; <a href='phy_05_Refraction_through_a_Lens_AnswerBook.html'>Answers</a> &middot; <a href='phy_05_Refraction_through_a_Lens_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch6'><span class='num'>6.</span>Spectrum</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Mixing up infra-red and ultra-violet properties.</p><p class='fix'><span class='lbl ok'>Do this</span>Infra-red: heating effect, detected by a thermometer/thermopile, used in remote controls and night vision. Ultra-violet: chemical effect, causes fluorescence, kills germs, detected by silver chloride or fluorescent paper.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Thinking scattering depends on refractive index or on the size of the medium's particles alone.</p><p class='fix'><span class='lbl ok'>Do this</span>For very small particles, scattering is inversely proportional to the fourth power of wavelength (∝ 1/λ⁴) — blue is scattered most, red least. Refractive index can change without any change in particle size.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Why are danger signals red?</summary><p class='ans'>Red has the longest wavelength of visible light, so it is scattered least and is seen from farthest away.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='phy_06_Spectrum_QuestionBank.html'>Questions</a> &middot; <a href='phy_06_Spectrum_QA.html'>Q &amp; A</a> &middot; <a href='phy_06_Spectrum_AnswerBook.html'>Answers</a> &middot; <a href='phy_06_Spectrum_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch7'><span class='num'>7.</span>Sound</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Defining natural vibrations loosely, or saying damped vibrations have increasing amplitude.</p><p class='fix'><span class='lbl ok'>Do this</span>Natural (free) vibrations: periodic vibrations of a body at its own natural frequency with constant amplitude, in the absence of any external force. Damped vibrations: amplitude decreases with time because of friction/resistance. Compare both in one answer.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Calling a plucked ruler or string 'forced vibrations' or 'resonance'.</p><p class='fix'><span class='lbl ok'>Do this</span>Plucking applies a force once and then stops — the vibrations that follow are free (and gradually damped). Forced vibrations need a periodic force that keeps acting.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Not linking the length of a vibrating ruler or string to frequency.</p><p class='fix'><span class='lbl ok'>Do this</span>A shorter vibrating length gives a higher frequency (higher pitch); a longer length gives a lower one.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Saying a softer sound has a lower frequency.</p><p class='fix'><span class='lbl ok'>Do this</span>Loudness depends on amplitude. A softer sound has a smaller amplitude; its pitch (frequency) can be the same.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Using 2d = vt for every 'two sounds heard' problem.</p><p class='fix'><span class='lbl ok'>Do this</span>Use 2d = vt only when the sound is reflected (echo). The minimum time is for the DIRECT path, so d = vt. Two sounds may come through two different media, with no reflection at all.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>A man hears a sound through a rail and then through air. Which formula gives the time for the rail sound?</summary><p class='ans'>t = d / v (rail) — no reflection is involved, so no factor of 2.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='phy_07_Sound_QuestionBank.html'>Questions</a> &middot; <a href='phy_07_Sound_QA.html'>Q &amp; A</a> &middot; <a href='phy_07_Sound_AnswerBook.html'>Answers</a></p>
+<h2 id='ch8'><span class='num'>8.</span>Current Electricity</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Misidentifying series and parallel parts of a circuit drawn in an unusual layout.</p><p class='fix'><span class='lbl ok'>Do this</span>Trace each path from one terminal of the cell to the other. Resistors carrying the same current are in series; resistors across the same two points are in parallel. Redraw the circuit simply before calculating.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Adding resistances in parallel (answering R₁ + R₂).</p><p class='fix'><span class='lbl ok'>Do this</span>In parallel the reciprocals add: 1/R = 1/R₁ + 1/R₂.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Saying the voltmeter across a cell reads more when the current is increased (using V = IR).</p><p class='fix'><span class='lbl ok'>Do this</span>Terminal voltage V = ε − Ir. A bigger current means a bigger drop Ir inside the cell, so the voltmeter reading DECREASES.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>For bulbs in series, using their current ratings (or power ratings) to find the voltage ratio.</p><p class='fix'><span class='lbl ok'>Do this</span>Find each resistance from the rating, R = V²/P. In series the current is the same, so voltages divide in the ratio of resistances. The rated power is not the power actually used.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Assuming no current flows anywhere when one switch is open.</p><p class='fix'><span class='lbl ok'>Do this</span>Only the branch with the open switch is cut. Work out the circuit separately for 'switch open' and 'switch closed'.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Thinking a longer wire changes the material's specific resistance (or its specific heat capacity).</p><p class='fix'><span class='lbl ok'>Do this</span>Length changes resistance (R ∝ l), not resistivity. Resistivity and specific heat capacity are properties of the material only.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Bulbs rated 100 W, 220 V and 60 W, 220 V are in series. Which glows brighter?</summary><p class='ans'>The 60 W bulb — it has the larger resistance (R = V²/P), and in series the larger resistance gets the larger share of voltage and power.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='phy_08_Current_Electricity_QuestionBank.html'>Questions</a> &middot; <a href='phy_08_Current_Electricity_QA.html'>Q &amp; A</a> &middot; <a href='phy_08_Current_Electricity_AnswerBook.html'>Answers</a> &middot; <a href='phy_08_Current_Electricity_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch9'><span class='num'>9.</span>Household Circuits</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Writing 'the blue wire is wrong' instead of stating which wire goes to which pin.</p><p class='fix'><span class='lbl ok'>Do this</span>State the exact correction: live (brown/red) to L, neutral (light blue/black) to N, earth (green or green-yellow) to the top, thicker pin E. Learn both old and new colour codes.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Forgetting that a plug and a socket are mirror images when both face you.</p><p class='fix'><span class='lbl ok'>Do this</span>Practise with a real plug: viewed from the back (where you wire it), live is on the right; viewed from the front, it is on the left.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Describing damage to the appliance when asked about the risk to the user.</p><p class='fix'><span class='lbl ok'>Do this</span>Link the fault to the hazard: live and neutral reversed — the switch/fuse ends up in neutral, the appliance stays live even when switched off: electric shock. Earth not connected — a live fault on a metal body is not carried away: shock.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>Why is the fuse always put in the live wire?</summary><p class='ans'>So that when it blows, the appliance is disconnected from the high-potential side and is safe to touch.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='phy_09_Household_Circuits_QuestionBank.html'>Questions</a> &middot; <a href='phy_09_Household_Circuits_QA.html'>Q &amp; A</a> &middot; <a href='phy_09_Household_Circuits_AnswerBook.html'>Answers</a> &middot; <a href='phy_09_Household_Circuits_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch10'><span class='num'>10.</span>Electromagnetism</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Naming the coil or the magnet as the part that intensifies the magnetic field.</p><p class='fix'><span class='lbl ok'>Do this</span>The soft iron core: it concentrates the lines of force (more lines per unit area), so the field is stronger.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Confusing slip rings with split rings (commutator).</p><p class='fix'><span class='lbl ok'>Do this</span>Slip rings: A.C. generator (output alternates). Split rings/commutator: D.C. motor (reverses the current every half turn so the coil keeps turning one way).</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Saying the galvanometer deflects when the magnet and the coil move together at the same speed.</p><p class='fix'><span class='lbl ok'>Do this</span>No relative motion → no change in magnetic flux → no induced current, no deflection.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>When the magnet and the coil move towards each other, giving only the magnitude or only the direction.</p><p class='fix'><span class='lbl ok'>Do this</span>The relative speed is doubled, so the rate of change of flux is greater: larger deflection. The direction comes from Lenz's law. State both.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>The N-pole of a magnet is pushed into a coil. What pole appears on that face of the coil?</summary><p class='ans'>North — by Lenz's law the induced current opposes the motion causing it.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='phy_10_Electromagnetism_QuestionBank.html'>Questions</a> &middot; <a href='phy_10_Electromagnetism_QA.html'>Q &amp; A</a> &middot; <a href='phy_10_Electromagnetism_AnswerBook.html'>Answers</a> &middot; <a href='phy_10_Electromagnetism_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch11'><span class='num'>11.</span>Calorimetry</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Writing 'specific heat capacity' when the quantity asked for is heat capacity (thermal capacity).</p><p class='fix'><span class='lbl ok'>Do this</span>Heat capacity (J K⁻¹) depends on the mass of the body; specific heat capacity (J kg⁻¹ K⁻¹) does not — it is a property of the material.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Not knowing how the lid of a calorimeter reduces heat loss.</p><p class='fix'><span class='lbl ok'>Do this</span>The lid mainly stops loss by convection (and evaporation).</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Reading 0 °C as the freezing point from a cooling curve because 'it must be water'.</p><p class='fix'><span class='lbl ok'>Do this</span>Read the value off the graph: the horizontal part (constant temperature) is the change of state. A heating curve gives melting/boiling; a cooling curve gives freezing/condensation.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Misreading slopes on a cooling curve.</p><p class='fix'><span class='lbl ok'>Do this</span>A steeper fall means the temperature drops faster — heat is lost at a greater rate, and for equal masses and rates of heat loss, it means a lower specific heat capacity.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Not linking time taken to melt with specific latent heat.</p><p class='fix'><span class='lbl ok'>Do this</span>With the same heater and the same mass, Q = Pt = mL, so L ∝ t: the substance that takes longest to melt has the highest specific latent heat.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Leaving out 'no heat is lost to the surroundings' when stating the principle of calorimetry.</p><p class='fix'><span class='lbl ok'>Do this</span>Heat lost by the hot body = heat gained by the cold body, provided no heat is lost to the surroundings. The condition is part of the law.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Thinking a change of state always cools the surroundings.</p><p class='fix'><span class='lbl ok'>Do this</span>Melting absorbs latent heat (cooling effect); freezing releases it (warming effect) — e.g. the air is slightly warmer while hailstones form, and colder when they melt.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>A heater of 500 W melts 2 kg of solid X in 400 s at its melting point. Find the specific latent heat of fusion.</summary><p class='ans'>L = Pt / m = 500 × 400 / 2 = 100 000 J kg⁻¹ = 1 × 10⁵ J kg⁻¹.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='phy_11_Calorimetry_QuestionBank.html'>Questions</a> &middot; <a href='phy_11_Calorimetry_QA.html'>Q &amp; A</a> &middot; <a href='phy_11_Calorimetry_AnswerBook.html'>Answers</a> &middot; <a href='phy_11_Calorimetry_upto2022_QuestionBank.html'>Up to 2022</a></p>
+<h2 id='ch12'><span class='num'>12.</span>Radioactivity</h2>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Interchanging nuclear fission and fusion, or atom bomb and hydrogen bomb.</p><p class='fix'><span class='lbl ok'>Do this</span>Fission: a heavy nucleus splits (reactors, atom bomb), can be controlled. Fusion: light nuclei combine, needs extremely high temperature and pressure (the Sun and stars, hydrogen bomb). Use the words heavy and light, not big and small.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Comparing the energy released without 'per unit mass'.</p><p class='fix'><span class='lbl ok'>Do this</span>Fusion releases more energy per unit mass (per gram) of fuel than fission. The phrase is needed for the mark.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Saying lead 'scatters' or 'deflects' radiation, or naming aluminium/uranium for protective aprons.</p><p class='fix'><span class='lbl ok'>Do this</span>Lead ABSORBS the radiation; it is used because its very high density makes it the most effective shield.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>In a decay equation, keeping the same element or getting the atomic number wrong; naming gamma for radiation deflected by a magnetic field.</p><p class='fix'><span class='lbl ok'>Do this</span>Gamma rays are not deflected. In β-decay, Z increases by 1 and A stays the same — so the element changes (e.g. Na-24 → Mg-24). In α-decay, Z falls by 2 and A by 4.</p></div>
+<div class='item'><p class='trap'><span class='lbl x'>Where marks go</span>Adding protons + neutrons + electrons to get the mass number.</p><p class='fix'><span class='lbl ok'>Do this</span>Mass number = protons + neutrons only.</p></div>
+<div class='check'><h3>Quick check</h3>
+<details><summary>²⁴₁₁Na emits a β-particle. Write the product.</summary><p class='ans'>²⁴₁₂Mg (magnesium): A unchanged, Z increases by 1.</p></details>
+</div>
+<p class='practise'><b>Practise this chapter:</b> <a href='phy_12_Radioactivity_QuestionBank.html'>Questions</a> &middot; <a href='phy_12_Radioactivity_QA.html'>Q &amp; A</a> &middot; <a href='phy_12_Radioactivity_AnswerBook.html'>Answers</a></p>
+<p class='practise' style='margin-top:30px'><b>More practice:</b> <a href='quiz.html'>Multiple-choice quiz</a> &middot; <a href='shortanswer.html'>Short-answer practice</a></p><footer>ICSE Class 10 Question Bank &middot; Common Mistakes &middot; based on the examiners' published findings, written in our own words for students.</footer></body></html>
