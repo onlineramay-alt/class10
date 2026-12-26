@@ -50,14 +50,14 @@ window.SA_SUBJECTS=[
  {
   "subject": "Physical Education",
   "file": "physical_education.js",
-  "count": 91,
+  "count": 318,
   "by": {
-   "1": 26,
-   "2": 21,
-   "3": 26,
-   "4": 18
+   "1": 31,
+   "2": 40,
+   "3": 104,
+   "4": 143
   },
-  "past": 32
+  "past": 259
  },
  {
   "subject": "Physics",
